@@ -1,0 +1,90 @@
+{
+ "_note": "Products added by the BEKU Website chat when the admin could not be used (1 Dec 2026, Alfred: fruit series now available). build.py adds each one unless a product with the same name already exists in the admin settings; once Alfred adds them in the admin, the admin version wins. 'before' = id of the admin product to insert in front of.",
+ "before": "p0",
+ "products": [
+  {
+   "id": "x113",
+   "name": "Mango Vanilla",
+   "cat": "pg",
+   "spec": "12 PCS / CTN · 110 G ±",
+   "show": true,
+   "bg": "#fff0a0",
+   "ink": "#7a5a00",
+   "img": "/img/BK-PG-113.webp",
+   "photo": "",
+   "tx": {
+    "en": [
+     "Vanilla mousse, vanilla sponge, mango compote, chocolate coating",
+     "Serve frozen like an ice-cream cake, or thaw in the chiller",
+     "NEW · FRUIT SERIES"
+    ],
+    "zh": [
+     "香草慕斯、香草海绵蛋糕、芒果果酱、巧克力淋面",
+     "可像冰淇淋蛋糕一样冷冻食用，或在冷藏柜解冻",
+     "新品 · 水果系列"
+    ],
+    "ms": [
+     "Mousse vanila, span vanila, kompot mangga, salutan coklat",
+     "Hidang sejuk beku seperti kek aiskrim, atau nyahbeku dalam chiller",
+     "BARU · SIRI BUAH"
+    ]
+   }
+  },
+  {
+   "id": "x115",
+   "name": "Strawberry",
+   "cat": "pg",
+   "spec": "12 PCS / CTN · 110 G ±",
+   "show": true,
+   "bg": "#ffc6da",
+   "ink": "#a30f47",
+   "img": "/img/BK-PG-115.webp",
+   "photo": "",
+   "tx": {
+    "en": [
+     "Vanilla mousse, vanilla sponge, strawberry compote, chocolate coating",
+     "Serve frozen like an ice-cream cake, or thaw in the chiller",
+     "NEW · FRUIT SERIES"
+    ],
+    "zh": [
+     "香草慕斯、香草海绵蛋糕、草莓果酱、巧克力淋面",
+     "可像冰淇淋蛋糕一样冷冻食用，或在冷藏柜解冻",
+     "新品 · 水果系列"
+    ],
+    "ms": [
+     "Mousse vanila, span vanila, kompot strawberi, salutan coklat",
+     "Hidang sejuk beku seperti kek aiskrim, atau nyahbeku dalam chiller",
+     "BARU · SIRI BUAH"
+    ]
+   }
+  },
+  {
+   "id": "x114",
+   "name": "Raspberry",
+   "cat": "pg",
+   "spec": "12 PCS / CTN · 110 G ±",
+   "show": true,
+   "bg": "#ffc6da",
+   "ink": "#a30f47",
+   "img": "/img/BK-PG-114.webp",
+   "photo": "",
+   "tx": {
+    "en": [
+     "Raspberry mousse, vanilla sponge, raspberry compote, chocolate coating",
+     "Serve frozen like an ice-cream cake, or thaw in the chiller",
+     "NEW · FRUIT SERIES"
+    ],
+    "zh": [
+     "覆盆子慕斯、香草海绵蛋糕、覆盆子果酱、巧克力淋面",
+     "可像冰淇淋蛋糕一样冷冻食用，或在冷藏柜解冻",
+     "新品 · 水果系列"
+    ],
+    "ms": [
+     "Mousse raspberi, span vanila, kompot raspberi, salutan coklat",
+     "Hidang sejuk beku seperti kek aiskrim, atau nyahbeku dalam chiller",
+     "BARU · SIRI BUAH"
+    ]
+   }
+  }
+ ]
+}

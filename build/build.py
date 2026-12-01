@@ -37,6 +37,17 @@ def load_settings():
 
 
 S = load_settings()
+# Extra products kept in the repo (build/extra_products.json), added unless the admin already has the same name.
+try:
+    _xp = json.load(open(os.path.join(B, 'extra_products.json'), encoding='utf-8'))
+    _have = {re.sub(r'\W', '', (q.get('name') or '').lower()) for q in S['products']}
+    _add = [q for q in _xp.get('products', []) if re.sub(r'\W', '', q['name'].lower()) not in _have]
+    if _add:
+        _ix = next((i for i, q in enumerate(S['products']) if q.get('id') == _xp.get('before')), len(S['products']))
+        S['products'][_ix:_ix] = _add
+        print('extra products added:', [q['name'] for q in _add])
+except FileNotFoundError:
+    pass
 CONTACT = S.get('contact') or {}
 WA_NUM = re.sub(r'\D', '', CONTACT.get('whatsapp') or '60143490928') or '60143490928'
 EMAIL = CONTACT.get('email') or 'orderbeku@gmail.com'
@@ -142,15 +153,15 @@ NAVX = {'en': ('About us', 'For partners'), 'zh': ('关于我们', '合作伙伴
 THAW = {
  'en': {'t': 'how to thaw', 'i': 'For our frozen petit gâteaux. Thaw in the chiller only, never at room temperature.',
         'c': [('Carton of 12 pcs', ['Take out only the pieces you need today.', 'Thaw 3–4 hours in the chiller (0–5°C).', 'Once thawed, keep chilled and serve within 3–4 days.']),
-              ('Individually packed · coming soon', ['Thaw in its own pack, no need to unwrap.', 'Thaw 3–4 hours in the chiller (0–5°C).', 'Once thawed, keep chilled and serve within 4–5 days.'])],
+              ('Carton of 6 · individually packed', ['Thaw in its own pack, no need to unwrap.', 'Thaw 3–4 hours in the chiller (0–5°C).', 'Once thawed, keep chilled and serve within 4–5 days.'])],
         'n': ['Do not refreeze after thawing.', 'Serving idea: serve straight from frozen, like an ice-cream dessert.', 'Our bakes (Lemon Pound, Sea-Salt Brownie) are handled differently. Ask us.']},
  'zh': {'t': '解冻方法', 'i': '适用于我们的冷冻法式小蛋糕。只在冷藏柜解冻，切勿室温解冻。',
         'c': [('每箱 12 个', ['只取出当天需要的数量。', '冷藏（0–5°C）解冻 3–4 小时。', '解冻后保持冷藏，3–4 天内食用。']),
-              ('独立包装 · 即将推出', ['连包装一起解冻，无需拆开。', '冷藏（0–5°C）解冻 3–4 小时。', '解冻后保持冷藏，4–5 天内食用。'])],
+              ('每箱 6 个 · 独立包装', ['连包装一起解冻，无需拆开。', '冷藏（0–5°C）解冻 3–4 小时。', '解冻后保持冷藏，4–5 天内食用。'])],
         'n': ['解冻后请勿再次冷冻。', '食用建议：也可直接冷冻食用，像冰淇淋甜点一样。', '烘焙类产品（柠檬磅蛋糕、海盐布朗尼）处理方式不同，请咨询我们。']},
  'ms': {'t': 'cara nyahbeku', 'i': 'Untuk petit gâteaux sejuk beku kami. Nyahbeku dalam chiller sahaja, bukan pada suhu bilik.',
         'c': [('Karton 12 biji', ['Keluarkan yang perlu untuk hari ini sahaja.', 'Nyahbeku 3–4 jam dalam chiller (0–5°C).', 'Selepas nyahbeku, simpan sejuk dan hidang dalam 3–4 hari.']),
-              ('Bungkusan individu · akan datang', ['Nyahbeku terus dalam bungkusan, tak perlu dibuka.', 'Nyahbeku 3–4 jam dalam chiller (0–5°C).', 'Selepas nyahbeku, simpan sejuk dan hidang dalam 4–5 hari.'])],
+              ('Karton 6 biji · bungkusan individu', ['Nyahbeku terus dalam bungkusan, tak perlu dibuka.', 'Nyahbeku 3–4 jam dalam chiller (0–5°C).', 'Selepas nyahbeku, simpan sejuk dan hidang dalam 4–5 hari.'])],
         'n': ['Jangan bekukan semula selepas nyahbeku.', 'Cadangan hidangan: hidang terus sejuk beku, seperti pencuci mulut aiskrim.', 'Produk bakes kami (Lemon Pound, Sea-Salt Brownie) dikendalikan berbeza. Tanya kami.']},
 }
 SUBP = {'desserts': 'nD', 'how': 'nH', 'faq': 'nF'}
