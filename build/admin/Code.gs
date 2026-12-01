@@ -149,7 +149,8 @@ function getVisits(days) {
 var ADMIN_CLIENT_ID = '383653792650-5c9pt8ss2jfjmn57g19oe191eo0dqoga.apps.googleusercontent.com';
 var API_USER = '';
 function allowedEmails_() {
-  return String(props_().getProperty('ADMIN_EMAILS') || 'chaleurpatisserie@gmail.com,orderbeku@gmail.com')
+  // Alfred 1 Dec 2026: his Google account email changed to chaleur@chaleurpatisserie.com — always allowed.
+  return (String(props_().getProperty('ADMIN_EMAILS') || 'chaleurpatisserie@gmail.com,orderbeku@gmail.com') + ',chaleur@chaleurpatisserie.com')
     .toLowerCase().split(/[\s,;]+/).filter(String);
 }
 function userOk_() {
@@ -447,3 +448,16 @@ function setupAlerts() {   // run once from the editor
 }
 function testInsights() { var r = getInsights(30); Logger.log('funnel ' + JSON.stringify(r.funnel.map(function (f) { return f.n; })) + ' desserts ' + r.desserts.length + ' sources ' + r.sources.length + ' customers ' + r.customers.count + ' bytes ' + JSON.stringify(r).length); }
 function testSearch() { var r = getSearch(28); Logger.log('queries ' + r.queries.length + ' pages ' + r.pages.length + ' ' + JSON.stringify(r.queries.slice(0, 3))); }
+
+
+/** One-off (BEKU Website chat, 1 Dec 2026, Alfred: fruit series now available): put Mango Vanilla, Strawberry, Raspberry into the admin settings, before Pistachio Kunafa. Skips any name already there. */
+function addFruitSeries1Dec() {
+  var add = [{"id": "x113", "name": "Mango Vanilla", "cat": "pg", "spec": "12 PCS / CTN · 110 G ±", "show": true, "bg": "#fff0a0", "ink": "#7a5a00", "img": "/img/BK-PG-113.webp", "photo": "", "tx": {"en": ["Vanilla mousse, vanilla sponge, mango compote, chocolate coating", "Serve frozen like an ice-cream cake, or thaw in the chiller", "NEW · FRUIT SERIES"], "zh": ["香草慕斯、香草海绵蛋糕、芒果果酱、巧克力淋面", "可像冰淇淋蛋糕一样冷冻食用，或在冷藏柜解冻", "新品 · 水果系列"], "ms": ["Mousse vanila, span vanila, kompot mangga, salutan coklat", "Hidang sejuk beku seperti kek aiskrim, atau nyahbeku dalam chiller", "BARU · SIRI BUAH"]}}, {"id": "x115", "name": "Strawberry", "cat": "pg", "spec": "12 PCS / CTN · 110 G ±", "show": true, "bg": "#ffc6da", "ink": "#a30f47", "img": "/img/BK-PG-115.webp", "photo": "", "tx": {"en": ["Vanilla mousse, vanilla sponge, strawberry compote, chocolate coating", "Serve frozen like an ice-cream cake, or thaw in the chiller", "NEW · FRUIT SERIES"], "zh": ["香草慕斯、香草海绵蛋糕、草莓果酱、巧克力淋面", "可像冰淇淋蛋糕一样冷冻食用，或在冷藏柜解冻", "新品 · 水果系列"], "ms": ["Mousse vanila, span vanila, kompot strawberi, salutan coklat", "Hidang sejuk beku seperti kek aiskrim, atau nyahbeku dalam chiller", "BARU · SIRI BUAH"]}}, {"id": "x114", "name": "Raspberry", "cat": "pg", "spec": "12 PCS / CTN · 110 G ±", "show": true, "bg": "#ffc6da", "ink": "#a30f47", "img": "/img/BK-PG-114.webp", "photo": "", "tx": {"en": ["Raspberry mousse, vanilla sponge, raspberry compote, chocolate coating", "Serve frozen like an ice-cream cake, or thaw in the chiller", "NEW · FRUIT SERIES"], "zh": ["覆盆子慕斯、香草海绵蛋糕、覆盆子果酱、巧克力淋面", "可像冰淇淋蛋糕一样冷冻食用，或在冷藏柜解冻", "新品 · 水果系列"], "ms": ["Mousse raspberi, span vanila, kompot raspberi, salutan coklat", "Hidang sejuk beku seperti kek aiskrim, atau nyahbeku dalam chiller", "BARU · SIRI BUAH"]}}];
+  var s = JSON.parse(file_().getBlob().getDataAsString());
+  var have = {}; s.products.forEach(function (p) { have[String(p.name).toLowerCase().replace(/\W/g, '')] = 1; });
+  add = add.filter(function (p) { return !have[p.name.toLowerCase().replace(/\W/g, '')]; });
+  var ix = s.products.findIndex(function (p) { return p.id === 'p0'; }); if (ix < 0) ix = s.products.length;
+  Array.prototype.splice.apply(s.products, [ix, 0].concat(add));
+  saveSettings(s);
+  Logger.log('added ' + add.length + ', now ' + s.products.length + ' products');
+}
