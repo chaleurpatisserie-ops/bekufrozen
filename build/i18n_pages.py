@@ -100,7 +100,7 @@ T = [
     # sample box CTA
     ('>your counter next?<', '>下一个就是您的柜台？<', '>kaunter anda seterusnya?<'),
     ('start with a sample box · RM50', '先试样品盒 · RM50', 'mula dengan kotak sampel · RM50'),
-    ('Any 4 pieces, free delivery in JB. The RM50 comes off your first order above RM350 within 1 month.', '任选 4 个，新山免运费。1 个月内首单满 RM350，可抵扣 RM50。', 'Mana-mana 4 biji, penghantaran percuma di JB. RM50 ditolak daripada pesanan pertama anda melebihi RM350 dalam masa 1 bulan.'),
+    ('Any 4 pieces, free delivery within 30 km of our JB kitchen (RM20 further). The RM50 comes off your first order above RM350 within 1 month.', '任选 4 个，新山厨房 30 公里内免运费（更远收 RM20）。1 个月内首单满 RM350，可抵扣 RM50。', 'Mana-mana 4 biji, penghantaran percuma dalam 30 km dari dapur kami di JB (RM20 jika lebih jauh). RM50 ditolak daripada pesanan pertama anda melebihi RM350 dalam masa 1 bulan.'),
     ('>Order a sample box<', '>订购样品盒<', '>Pesan kotak sampel<'),
     ('>See all desserts<', '>查看全部甜点<', '>Lihat semua pencuci mulut<'),
     ('beku° is a brand of Chaleur Atelier F&amp;B Sdn. Bhd. · Larkin, Johor Bahru', 'beku° 是 Chaleur Atelier F&amp;B Sdn. Bhd. 旗下品牌 · 新山 Larkin', 'beku° ialah jenama Chaleur Atelier F&amp;B Sdn. Bhd. · Larkin, Johor Bahru'),
