@@ -12,7 +12,7 @@
    "h1a": "wholesale frozen",
    "h1b": "desserts, explained",
    "h1c": "simply.",
-   "sub": "Everything a café, restaurant or hotel in Johor and Melaka needs to know before ordering: the range, how it works, and the common questions.",
+   "sub": "Everything a café, restaurant or hotel in Peninsular Malaysia needs to know before ordering: the range, how it works, and the common questions.",
    "bOrder": "Order on WhatsApp",
    "bSample": "Sample box · RM50",
    "bWa": "Ask on WhatsApp",
@@ -32,7 +32,7 @@
     },
     {
      "k": "Minimum",
-     "v": "RM300 free delivery · RM20 below"
+     "v": "By area · Johor: RM300, RM20 fee below"
     },
     {
      "k": "Lead time",
@@ -40,11 +40,11 @@
     },
     {
      "k": "Delivery",
-     "v": "All of Johor, up to Melaka · frozen, by car"
+     "v": "Across Peninsular Malaysia · delivered frozen"
     },
     {
      "k": "Payment",
-     "v": "FPX · card · GrabPay · DuitNow QR"
+     "v": "FPX · card · DuitNow QR"
     }
    ],
    "xmLim": "LIMITED · WHILE STOCKS LAST",
@@ -76,7 +76,7 @@
     {
      "n": 4,
      "t": "delivered frozen",
-     "d": "By car across Johor and up to Melaka. Invoice on WhatsApp."
+     "d": "Frozen, across Peninsular Malaysia. Invoice on WhatsApp."
     }
    ],
    "strip": "no pork · no lard · no alcohol · no preservatives · made in Johor Bahru, Malaysia",
@@ -88,7 +88,7 @@
     },
     {
      "q": "How do I thaw?",
-     "a": "In the chiller only (0–5°C), 3–4 hours. Once thawed, serve within 3–4 days (carton of 12) or 4–5 days (individually packed). Do not refreeze."
+     "a": "In the chiller only (0–5°C), 3–4 hours. Once thawed, serve within 3–4 days (carton of 12) or 4–5 days (individually packed). Do not refreeze. Our desserts are handmade with no preservatives, so over the days after thawing a cake may crack a little or soften. That is normal, not a defect. Tip: thaw only what you plan to serve."
     },
     {
      "q": "Do you use preservatives?",
@@ -100,7 +100,7 @@
     },
     {
      "q": "What is the minimum order?",
-     "a": "RM300 for free delivery. Below RM300 a RM20 delivery fee applies."
+     "a": "It depends on your area. Johor: RM300 for free delivery, and below RM300 a RM20 delivery fee applies. Other areas have their own minimum. Ask us on WhatsApp for the order terms for your area."
     },
     {
      "q": "Can I try first?",
@@ -108,11 +108,11 @@
     },
     {
      "q": "Where do you deliver?",
-     "a": "Anywhere in Johor and up to Melaka, by car, frozen. For delivery outside Johor Bahru, ask us on WhatsApp for the fee and minimum order."
+     "a": "Across Peninsular Malaysia, delivered frozen. Delivery only, no self-pickup. Ask us on WhatsApp for the minimum order and fee for your area."
     },
     {
      "q": "How do I pay?",
-     "a": "Sample box: online by FPX, card, GrabPay, Google Pay or Apple Pay, or DuitNow QR on WhatsApp. Carton orders: on WhatsApp, we send the invoice with the payment details."
+     "a": "Sample box: online by FPX, card, Google Pay or Apple Pay, or DuitNow QR on WhatsApp. Carton orders: on WhatsApp, we send the invoice with the payment details. New customers pay before delivery."
     },
     {
      "q": "Are they pork, lard and alcohol free?",
@@ -143,7 +143,7 @@
    "h1a": "冷冻甜点批发，",
    "h1b": "一看就懂。",
    "h1c": "",
-   "sub": "柔佛和马六甲的咖啡馆、餐厅和酒店在下单前需要知道的一切：产品、流程和常见问题。",
+   "sub": "马来西亚半岛的咖啡馆、餐厅和酒店在下单前需要知道的一切：产品、流程和常见问题。",
    "bOrder": "在 WhatsApp 下单",
    "bSample": "样品盒 · RM50",
    "bWa": "WhatsApp 咨询",
@@ -163,7 +163,7 @@
     },
     {
      "k": "最低消费",
-     "v": "满 RM300 免运费 · 未满收 RM20"
+     "v": "按地区 · 柔佛：满 RM300 免运费，未满收 RM20"
     },
     {
      "k": "备货时间",
@@ -171,11 +171,11 @@
     },
     {
      "k": "配送",
-     "v": "柔佛全州至马六甲 · 汽车冷冻配送"
+     "v": "马来西亚半岛 · 冷冻配送"
     },
     {
      "k": "付款",
-     "v": "FPX · 信用卡 · GrabPay · DuitNow QR"
+     "v": "FPX · 信用卡 · DuitNow QR"
     }
    ],
    "xmLim": "限量 · 售完即止",
@@ -207,7 +207,7 @@
     {
      "n": 4,
      "t": "冷冻配送",
-     "d": "汽车配送至柔佛全州及马六甲，发票通过 WhatsApp 发送。"
+     "d": "冷冻配送至马来西亚半岛，发票通过 WhatsApp 发送。"
     }
    ],
    "strip": "不含猪肉 · 不含猪油 · 不含酒精 · 不含防腐剂 · 马来西亚新山制作",
@@ -219,7 +219,7 @@
     },
     {
      "q": "如何解冻？",
-     "a": "只在冷藏柜（0–5°C）解冻 3–4 小时。解冻后，每箱 12 个的请在 3–4 天内食用，独立包装的 4–5 天内食用。请勿再次冷冻。"
+     "a": "只在冷藏柜（0–5°C）解冻 3–4 小时。解冻后，每箱 12 个的请在 3–4 天内食用，独立包装的 4–5 天内食用。请勿再次冷冻。我们的甜点为手工制作、不含防腐剂，解冻后几天内蛋糕表面可能出现少许裂纹或变软，这是正常现象，并非质量问题。建议：用多少解冻多少。"
     },
     {
      "q": "有添加防腐剂吗？",
@@ -231,7 +231,7 @@
     },
     {
      "q": "最低消费是多少？",
-     "a": "满 RM300 免运费；未满 RM300 收取 RM20 运费。"
+     "a": "视地区而定。柔佛：满 RM300 免运费，未满 RM300 收取 RM20 运费。其他地区有各自的最低订量，请在 WhatsApp 询问您所在地区的订购条款。"
     },
     {
      "q": "可以先试吃吗？",
@@ -239,11 +239,11 @@
     },
     {
      "q": "配送到哪里？",
-     "a": "柔佛全州至马六甲，汽车冷冻配送。新山以外地区的运费和最低订量，请在 WhatsApp 询问我们。"
+     "a": "马来西亚半岛各地，冷冻配送。只送货，不设自取。请在 WhatsApp 询问您所在地区的最低订量和运费。"
     },
     {
      "q": "怎么付款？",
-     "a": "样品盒：在线用 FPX、信用卡、GrabPay、Google Pay 或 Apple Pay，或在 WhatsApp 用 DuitNow QR。整箱订单：在 WhatsApp 下单，我们发送附付款资料的发票。"
+     "a": "样品盒：在线用 FPX、信用卡、Google Pay 或 Apple Pay，或在 WhatsApp 用 DuitNow QR。整箱订单：在 WhatsApp 下单，我们发送附付款资料的发票。新客户需在送货前付款。"
     },
     {
      "q": "不含猪肉、猪油和酒精吗？",
@@ -274,7 +274,7 @@
    "h1a": "pencuci mulut sejuk beku",
    "h1b": "borong, diterangkan",
    "h1c": "dengan mudah.",
-   "sub": "Semua yang kafe, restoran atau hotel di Johor dan Melaka perlu tahu sebelum order: produk, cara ia berfungsi dan soalan lazim.",
+   "sub": "Semua yang kafe, restoran atau hotel di Semenanjung Malaysia perlu tahu sebelum order: produk, cara ia berfungsi dan soalan lazim.",
    "bOrder": "Order di WhatsApp",
    "bSample": "Kotak sampel · RM50",
    "bWa": "Tanya di WhatsApp",
@@ -294,7 +294,7 @@
     },
     {
      "k": "Minimum",
-     "v": "RM300 hantar percuma · RM20 bawah"
+     "v": "Ikut kawasan · Johor: RM300, caj RM20 bawah"
     },
     {
      "k": "Tempoh",
@@ -302,11 +302,11 @@
     },
     {
      "k": "Penghantaran",
-     "v": "Seluruh Johor hingga Melaka · beku, dengan kereta"
+     "v": "Seluruh Semenanjung Malaysia · dihantar beku"
     },
     {
      "k": "Bayaran",
-     "v": "FPX · kad · GrabPay · DuitNow QR"
+     "v": "FPX · kad · DuitNow QR"
     }
    ],
    "xmLim": "TERHAD · SEMENTARA STOK MASIH ADA",
@@ -338,7 +338,7 @@
     {
      "n": 4,
      "t": "dihantar beku",
-     "d": "Dengan kereta ke seluruh Johor hingga Melaka. Invois di WhatsApp."
+     "d": "Beku, ke seluruh Semenanjung Malaysia. Invois di WhatsApp."
     }
    ],
    "strip": "tanpa khinzir · tanpa lemak khinzir · tanpa alkohol · tanpa pengawet · dibuat di Johor Bahru, Malaysia",
@@ -350,7 +350,7 @@
     },
     {
      "q": "Bagaimana nak nyahbeku?",
-     "a": "Dalam chiller sahaja (0–5°C), 3–4 jam. Selepas nyahbeku, hidang dalam 3–4 hari (karton 12 biji) atau 4–5 hari (bungkusan individu). Jangan bekukan semula."
+     "a": "Dalam chiller sahaja (0–5°C), 3–4 jam. Selepas nyahbeku, hidang dalam 3–4 hari (karton 12 biji) atau 4–5 hari (bungkusan individu). Jangan bekukan semula. Pencuci mulut kami buatan tangan tanpa pengawet, jadi dalam beberapa hari selepas nyahbeku kek mungkin retak sedikit atau menjadi lembut. Itu normal, bukan kecacatan. Tip: nyahbeku apa yang akan dihidang sahaja."
     },
     {
      "q": "Ada bahan pengawet?",
@@ -362,7 +362,7 @@
     },
     {
      "q": "Berapa order minimum?",
-     "a": "RM300 untuk penghantaran percuma. Bawah RM300 caj RM20."
+     "a": "Ikut kawasan anda. Johor: RM300 untuk penghantaran percuma, bawah RM300 caj RM20. Kawasan lain ada minimum sendiri. Tanya kami di WhatsApp tentang terma order untuk kawasan anda."
     },
     {
      "q": "Boleh cuba dulu?",
@@ -370,11 +370,11 @@
     },
     {
      "q": "Hantar ke mana?",
-     "a": "Seluruh Johor hingga Melaka, dengan kereta, beku. Untuk penghantaran di luar Johor Bahru, tanya kami di WhatsApp tentang caj dan order minimum."
+     "a": "Seluruh Semenanjung Malaysia, dihantar beku. Penghantaran sahaja, tiada ambil sendiri. Tanya kami di WhatsApp tentang order minimum dan caj untuk kawasan anda."
     },
     {
      "q": "Bagaimana bayar?",
-     "a": "Kotak sampel: dalam talian dengan FPX, kad, GrabPay, Google Pay atau Apple Pay, atau DuitNow QR di WhatsApp. Order karton: di WhatsApp, kami hantar invois bersama butiran bayaran."
+     "a": "Kotak sampel: dalam talian dengan FPX, kad, Google Pay atau Apple Pay, atau DuitNow QR di WhatsApp. Order karton: di WhatsApp, kami hantar invois bersama butiran bayaran. Pelanggan baharu bayar sebelum penghantaran."
     },
     {
      "q": "Tanpa khinzir, lemak khinzir dan alkohol?",
@@ -402,7 +402,8 @@
    "sampleWa": "Hi BEKU, I found you on your website and I'd like to order a sample box (any 4 pieces, RM50).",
    "orderBtn": "Order on WhatsApp",
    "privacy": "Privacy policy",
-   "soon": "Start with a sample box online · order cartons on WhatsApp · delivered across Johor and up to Melaka."
+   "soon": "Start with a sample box online · order cartons on WhatsApp · delivered frozen across Peninsular Malaysia.",
+   "catBtn": "Download catalogue (PDF)"
   },
   "zh": {
    "path": "/zh/",
@@ -411,7 +412,8 @@
    "sampleWa": "你好 BEKU，我在你们的网站上看到你们，想订一个样品盒（任选 4 个，RM50）。",
    "orderBtn": "在 WhatsApp 下单",
    "privacy": "隐私政策",
-   "soon": "先在线订样品盒 · 整箱在 WhatsApp 下单 · 配送至柔佛全州及马六甲。"
+   "soon": "先在线订样品盒 · 整箱在 WhatsApp 下单 · 冷冻配送至马来西亚半岛。",
+   "catBtn": "下载产品目录 (PDF)"
   },
   "ms": {
    "path": "/ms/",
@@ -420,7 +422,8 @@
    "sampleWa": "Hi BEKU, saya jumpa anda di laman web dan ingin order kotak sampel (mana-mana 4 biji, RM50).",
    "orderBtn": "Order di WhatsApp",
    "privacy": "Dasar privasi",
-   "soon": "Mulakan dengan kotak sampel dalam talian · order karton di WhatsApp · penghantaran ke seluruh Johor hingga Melaka."
+   "soon": "Mulakan dengan kotak sampel dalam talian · order karton di WhatsApp · dihantar beku ke seluruh Semenanjung Malaysia.",
+   "catBtn": "Muat turun katalog (PDF)"
   }
  }
 }

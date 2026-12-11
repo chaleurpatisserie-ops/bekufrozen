@@ -150,19 +150,22 @@ LD_EXTRA = {"logo": SITE + "/img/logo-512.png",
 
 
 NAVX = {'en': ('About us', 'For partners'), 'zh': ('关于我们', '合作伙伴专区'), 'ms': ('Tentang kami', 'Untuk rakan niaga')}
+# No-price catalogue PDF on Drive: same file id, new versions replace the content (Alfred, Dec 2026)
+CATALOGUE_URL = 'https://drive.google.com/file/d/19rUtulJTt0LZ9UKD7zVw_y47GHntAH_W/view'
+
 THAW = {
  'en': {'t': 'how to thaw', 'i': 'For our frozen petit gâteaux. Thaw in the chiller only, never at room temperature.',
         'c': [('Carton of 12 pcs', ['Take out only the pieces you need today.', 'Thaw 3–4 hours in the chiller (0–5°C).', 'Once thawed, keep chilled and serve within 3–4 days.']),
               ('Carton of 6 · individually packed', ['Thaw in its own pack, no need to unwrap.', 'Thaw 3–4 hours in the chiller (0–5°C).', 'Once thawed, keep chilled and serve within 4–5 days.'])],
-        'n': ['Do not refreeze after thawing.', 'Serving idea: serve straight from frozen, like an ice-cream dessert.', 'Our bakes (Lemon Pound, Sea-Salt Brownie) are handled differently. Ask us.']},
+        'n': ['Do not refreeze after thawing.', 'Handmade with no preservatives: over the days after thawing a cake may crack a little or soften. That is normal, not a defect.', 'Serving idea: serve straight from frozen, like an ice-cream dessert.', 'Our bakes (Lemon Pound, Sea-Salt Brownie) are handled differently. Ask us.']},
  'zh': {'t': '解冻方法', 'i': '适用于我们的冷冻法式小蛋糕。只在冷藏柜解冻，切勿室温解冻。',
         'c': [('每箱 12 个', ['只取出当天需要的数量。', '冷藏（0–5°C）解冻 3–4 小时。', '解冻后保持冷藏，3–4 天内食用。']),
               ('每箱 6 个 · 独立包装', ['连包装一起解冻，无需拆开。', '冷藏（0–5°C）解冻 3–4 小时。', '解冻后保持冷藏，4–5 天内食用。'])],
-        'n': ['解冻后请勿再次冷冻。', '食用建议：也可直接冷冻食用，像冰淇淋甜点一样。', '烘焙类产品（柠檬磅蛋糕、海盐布朗尼）处理方式不同，请咨询我们。']},
+        'n': ['解冻后请勿再次冷冻。', '手工制作、不含防腐剂：解冻后几天内蛋糕可能出现少许裂纹或变软，这是正常现象，并非质量问题。', '食用建议：也可直接冷冻食用，像冰淇淋甜点一样。', '烘焙类产品（柠檬磅蛋糕、海盐布朗尼）处理方式不同，请咨询我们。']},
  'ms': {'t': 'cara nyahbeku', 'i': 'Untuk petit gâteaux sejuk beku kami. Nyahbeku dalam chiller sahaja, bukan pada suhu bilik.',
         'c': [('Karton 12 biji', ['Keluarkan yang perlu untuk hari ini sahaja.', 'Nyahbeku 3–4 jam dalam chiller (0–5°C).', 'Selepas nyahbeku, simpan sejuk dan hidang dalam 3–4 hari.']),
               ('Karton 6 biji · bungkusan individu', ['Nyahbeku terus dalam bungkusan, tak perlu dibuka.', 'Nyahbeku 3–4 jam dalam chiller (0–5°C).', 'Selepas nyahbeku, simpan sejuk dan hidang dalam 4–5 hari.'])],
-        'n': ['Jangan bekukan semula selepas nyahbeku.', 'Cadangan hidangan: hidang terus sejuk beku, seperti pencuci mulut aiskrim.', 'Produk bakes kami (Lemon Pound, Sea-Salt Brownie) dikendalikan berbeza. Tanya kami.']},
+        'n': ['Jangan bekukan semula selepas nyahbeku.', 'Buatan tangan tanpa pengawet: dalam beberapa hari selepas nyahbeku kek mungkin retak sedikit atau menjadi lembut. Itu normal, bukan kecacatan.', 'Cadangan hidangan: hidang terus sejuk beku, seperti pencuci mulut aiskrim.', 'Produk bakes kami (Lemon Pound, Sea-Salt Brownie) dikendalikan berbeza. Tanya kami.']},
 }
 SUBP = {'desserts': 'nD', 'how': 'nH', 'faq': 'nF'}
 
@@ -199,7 +202,7 @@ def page(lang, kind='home'):
     ld = {"@context": "https://schema.org", "@type": "WholesaleStore", "name": "beku°", "url": SITE + x['path'], "telephone": "+" + WA_NUM, "email": EMAIL, "description": desc, "image": SITE + share_path,
           "parentOrganization": {"@type": "Organization", "name": "Chaleur Atelier F&B Sdn. Bhd.", "identifier": "202501028873"},
           "address": {"@type": "PostalAddress", "streetAddress": ADDR, "addressLocality": "Johor Bahru", "addressRegion": "Johor", "addressCountry": "MY"},
-          "areaServed": ["Johor", "Melaka"], "keywords": seo.get('keywords') or '', "alternateName": ["beku frozen desserts"],
+          "areaServed": "Peninsular Malaysia", "keywords": seo.get('keywords') or '', "alternateName": ["beku frozen desserts"],
           "knowsAbout": [p['name'] for p in items]}
     owa, swa = wa(x['orderWa']), wa(x['sampleWa'])
     surl = '/order/' + ('' if lang == 'en' else '?lang=' + lang)   # sample box page (Alfred 26 Nov 15:02: online ordering removed, only sample box stays online)
@@ -230,7 +233,7 @@ def page(lang, kind='home'):
 <div class="sh"><h2>{e(t['range'])}</h2><span>{e(t['tap'])}</span></div>
 {('<h3>'+e(t['catPg'])+'</h3><div class="grid">'+cat('pg')+'</div>') if cat('pg') else ''}
 {('<h3>'+e(t['catBk'])+'</h3><div class="grid">'+cat('bk')+'</div>') if cat('bk') else ''}
-<div class="c"><a class="btn" href="{ourl}" target="_blank" rel="noopener">{e(x['orderBtn'])}</a></div></section>
+<div class="c btns" style="justify-content:center"><a class="btn" href="{ourl}" target="_blank" rel="noopener">{e(x['orderBtn'])}</a><a class="btn light" href="{CATALOGUE_URL}" target="_blank" rel="noopener">{e(x['catBtn'])}</a></div></section>
 '''
     HOW = f'''{WAVE('#fffdfa','#17558c',True)}
 <section id="h" class="how">{SNOW2}<div class="wrap"><h2>{e(t['how'])}</h2><div class="steps">{''.join(f'<div><div class="n">{s["n"]}</div><h3>{e(s["t"])}</h3><p>{e(s["d"])}</p></div>' for s in t['steps'])}</div><p class="strip">{e(t['strip'])}</p></div></section>
@@ -333,17 +336,17 @@ def intro_page():
     U = lambda path: SITE + path + ('&' if '?' in path else '?') + 'utm_source=intro'
     wa_link = 'https://wa.me/%s?text=%s' % (WA_NUM, urllib.parse.quote("Hi BEKU, I read your introduction and I'm interested in your frozen desserts for my business."))
     phone = '+%s %s-%s %s' % (WA_NUM[:2], WA_NUM[2:4], WA_NUM[4:7], WA_NUM[7:])
-    promises = [('heart', 'Pork, lard &amp; alcohol free'), ('leaf', 'No additives'), ('chef', 'Made in Johor Bahru, Malaysia'), ('truck', 'Delivered frozen across Johor &amp; Melaka')]
+    promises = [('heart', 'Pork, lard &amp; alcohol free'), ('leaf', 'No additives'), ('chef', 'Made in Johor Bahru, Malaysia'), ('truck', 'Delivered frozen across Peninsular Malaysia')]
     why = [('chef', 'Made by pastry chefs', 'Recipes developed and made by the Chaleur Atelier pastry team.'),
            ('freezer', 'Long freezer life', '6–9 months at -18°C, so you can stock up and waste less.'),
            ('carton', 'Easy portions', '12 pieces per carton for petit gâteaux. Take out only what you sell.'),
-           ('truck', 'Local &amp; reliable', 'Made in Larkin and delivered frozen by car across Johor and up to Melaka.')]
+           ('truck', 'Local &amp; reliable', 'Made in Larkin and delivered frozen across Peninsular Malaysia.')]
     steps = [('gift', 'Try a sample box · RM50', 'Any 4 pieces for RM50, free delivery within 30 km of our JB kitchen (RM20 further). Taste them at your counter; the RM50 comes off your first order above RM350 within 1 month.'),
              ('chat', 'Order on WhatsApp', 'Tell us the cartons you need on WhatsApp. We confirm your order and send the invoice.'),
              ('chef', 'We make &amp; pack', 'Stock ships first, the rest is made fresh. Usually ready in 3–5 working days.'),
-             ('truck', 'Delivered frozen', 'By car across Johor and up to Melaka, straight into your freezer. Invoice on WhatsApp.')]
-    tips = [('thermo', 'Keep frozen at -18°C. Thaw in the chiller before serving.'), ('calendar', 'Delivery dates: Monday to Friday, across Johor and up to Melaka.'),
-            ('cart', 'Sample box: pay online by FPX, card, GrabPay or DuitNow QR. Carton orders: invoice and payment details on WhatsApp.'),
+             ('truck', 'Delivered frozen', 'Delivered frozen across Peninsular Malaysia, straight into your freezer. Invoice on WhatsApp.')]
+    tips = [('thermo', 'Keep frozen at -18°C. Thaw in the chiller before serving.'), ('calendar', 'Delivery dates: Monday to Friday, across Peninsular Malaysia.'),
+            ('cart', 'Sample box: pay online by FPX, card or DuitNow QR. Carton orders: invoice and payment details on WhatsApp.'),
             ('globe', 'Track every order at <a href="%s">bekufrozen.com/track</a>.' % U('/track/'))]
     n = [0]
     def foot():
@@ -354,7 +357,7 @@ def intro_page():
 <img class="mascot" src="/img/beku-logo-256.webp" alt="beku° carton mascot">
 <h1><img class="wm" src="/img/brand/wordmark-navy.svg" alt="beku°"><img class="wm wm-l" src="/img/brand/wordmark-milk.svg" alt=""></h1>
 <p class="tagl">your dessert menu, on standby.</p>
-<p class="lead">Frozen petit gâteaux &amp; bakes for cafés, restaurants and hotels in Johor and Melaka.</p>
+<p class="lead">Frozen petit gâteaux &amp; bakes for cafés, restaurants and hotels across Peninsular Malaysia.</p>
 <div class="fan">{cover_imgs}</div>
 <a class="sbadge" href="{U('/order/?mode=sample')}"><small>sample box</small>RM50<i>any 4 pcs</i></a>
 <div class="cvb">{TEMP}<span class="pill">{IC('heart')}pork, lard &amp; alcohol free</span><span class="pill">{IC('leaf')}no additives</span></div>
@@ -362,7 +365,7 @@ def intro_page():
 <p class="url"><a href="{U('/')}">{IC('globe')}bekufrozen.com</a></p></div></section>""")
     pages.append(f"""<section class="pg about"><div class="in">
 <p class="kick">about us</p><h2>café-quality desserts, ready when you are.</h2>
-<p class="big">beku° is the frozen wholesale line of Chaleur Atelier F&amp;B Sdn. Bhd., the team behind Chaleur Atelier Pâtisserie in Larkin, Johor Bahru. We make modern French petit gâteaux and bakes in our own kitchen, freeze them at their best and deliver them across Johor and up to Melaka.</p>
+<p class="big">beku° is the frozen wholesale line of Chaleur Atelier F&amp;B Sdn. Bhd., the team behind Chaleur Atelier Pâtisserie in Larkin, Johor Bahru. We make modern French petit gâteaux and bakes in our own kitchen, freeze them at their best and deliver them frozen across Peninsular Malaysia.</p>
 <p>For a café, restaurant or hotel that means a full dessert counter without a pastry kitchen: keep cartons in your freezer, take out what you need, thaw and serve. Every piece looks and tastes the same as the last.</p>
 <div class="prom">{''.join('<span>%s%s</span>' % (IC(i), x) for i, x in promises)}</div>
 <div class="why">{''.join('<div>%s<b>%s</b><p>%s</p></div>' % (IC(i), a, b) for i, a, b in why)}</div>
