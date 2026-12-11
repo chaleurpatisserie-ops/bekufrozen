@@ -37,6 +37,24 @@ def load_settings():
 
 
 S = load_settings()
+# Product text updates kept in the repo (build/product_updates.json), applied only while the admin still has the old text.
+try:
+    _pu = json.load(open(os.path.join(B, 'product_updates.json'), encoding='utf-8'))
+    _byn = {q.get('name'): q for q in S['products']}
+    for _u in _pu.get('updates', []):
+        _q = _byn.get(_u['name'])
+        if not _q:
+            continue
+        if 'spec' in _u and _q.get('spec') == _u['spec']['from']:
+            _q['spec'] = _u['spec']['to']
+        for _c in _u.get('tx', []):
+            _l = (_q.get('tx') or {}).get(_c['lang'])
+            if _l and len(_l) > _c['i'] and _l[_c['i']] == _c['from']:
+                _l[_c['i']] = _c['to']
+    print('product updates checked:', len(_pu.get('updates', [])))
+except FileNotFoundError:
+    pass
+
 # Extra products kept in the repo (build/extra_products.json), added unless the admin already has the same name.
 try:
     _xp = json.load(open(os.path.join(B, 'extra_products.json'), encoding='utf-8'))

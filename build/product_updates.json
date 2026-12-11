@@ -1,0 +1,105 @@
+{
+ "_note": "Product text updates made by the website thread when the admin settings file could not be edited (11 Dec 2026, Alfred: match the 8 Dec catalogue; Lemon Pound 280 g). build.py applies a change only while the admin still holds the 'from' text, so a later edit in the admin always wins.",
+ "updates": [
+  {
+   "name": "Chocolate Hazelnut",
+   "tx": [
+    {
+     "lang": "ms",
+     "i": 0,
+     "from": "Rangup hazelnut oren, ganache coklat, span coklat, mousse coklat, hazelnut karamel",
+     "to": "Hazelnut karamel, rangup hazelnut, mousse coklat, ganache coklat, krim putar coklat, span coklat, semburan koko, salutan Magnum"
+    },
+    {
+     "lang": "ms",
+     "i": 1,
+     "from": "Coklat, berkacang & sitrus",
+     "to": "Coklat & berkacang"
+    },
+    {
+     "lang": "zh",
+     "i": 0,
+     "from": "榛子橙香脆层、巧克力甘纳许、巧克力海绵蛋糕、巧克力慕斯、焦糖榛子",
+     "to": "焦糖榛子、榛子脆层、巧克力慕斯、巧克力甘纳许、巧克力打发奶油、巧克力海绵蛋糕、可可喷砂、Magnum 巧克力淋面"
+    },
+    {
+     "lang": "zh",
+     "i": 1,
+     "from": "巧克力、坚果、柑橘香",
+     "to": "巧克力、坚果香"
+    },
+    {
+     "lang": "en",
+     "i": 0,
+     "from": "Hazelnut orange croustillant, chocolate ganache, chocolate sponge, chocolate mousse, caramelised hazelnut",
+     "to": "Caramelised hazelnut, hazelnut crunch, chocolate mousse, chocolate ganache, chocolate whipped, chocolate sponge, cocoa spray, Magnum coating"
+    },
+    {
+     "lang": "en",
+     "i": 1,
+     "from": "Chocolatey, nutty & citrusy",
+     "to": "Chocolatey & nutty"
+    }
+   ]
+  },
+  {
+   "name": "Decadent Chocolate",
+   "tx": [
+    {
+     "lang": "ms",
+     "i": 0,
+     "from": "Span coklat lembap, cakera coklat, crémeux coklat gelap 70%, mousse coklat gelap",
+     "to": "Span coklat lembap, cakera coklat, crémeux coklat gelap 70%, mousse coklat gelap, krim putar coklat"
+    },
+    {
+     "lang": "zh",
+     "i": 0,
+     "from": "湿润巧克力海绵蛋糕、巧克力片、70% 黑巧克力奶油霜、黑巧克力慕斯",
+     "to": "湿润巧克力海绵蛋糕、巧克力片、70% 黑巧克力奶油霜、黑巧克力慕斯、巧克力打发奶油"
+    },
+    {
+     "lang": "en",
+     "i": 0,
+     "from": "Moist chocolate sponge, chocolate disk, 70% dark chocolate crémeux, dark chocolate mousse",
+     "to": "Moist chocolate sponge, chocolate disk, 70% dark chocolate crémeux, dark chocolate mousse, chocolate whipped"
+    }
+   ]
+  },
+  {
+   "name": "Pandan Gula Melaka",
+   "tx": [
+    {
+     "lang": "ms",
+     "i": 0,
+     "from": "Span pandan, crémeux gula Melaka, mousse kelapa, kelapa bakar",
+     "to": "Span pandan, mousse gula Melaka, crémeux gula Melaka, krim putar kelapa, kelapa Hawaii bakar"
+    },
+    {
+     "lang": "en",
+     "i": 0,
+     "from": "Pandan sponge, gula Melaka crémeux, coconut mousse, toasted coconut",
+     "to": "Pandan sponge, gula Melaka mousse, gula Melaka crémeux, coconut whipped, toasted Hawaiian coconut"
+    },
+    {
+     "lang": "en",
+     "i": 1,
+     "from": "Aromatic, with caramel notes of gula Melaka",
+     "to": "Aromatic, with caramel flavours of gula Melaka"
+    },
+    {
+     "lang": "zh",
+     "i": 0,
+     "from": "班兰海绵蛋糕、椰糖奶油霜、椰子慕斯、烤椰丝",
+     "to": "班兰海绵蛋糕、椰糖慕斯、椰糖奶油霜、椰子打发奶油、烤夏威夷椰丝"
+    }
+   ]
+  },
+  {
+   "name": "Lemon Pound",
+   "spec": {
+    "from": "10 PCS / CTN · 350 G ± LOAF",
+    "to": "10 PCS / CTN · 280 G ± LOAF"
+   }
+  }
+ ]
+}
