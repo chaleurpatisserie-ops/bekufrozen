@@ -28,6 +28,12 @@ h1{font-weight:700;font-size:clamp(42px,6vw,68px);line-height:.98}h1 span{displa
 .wave{line-height:0}.wave svg{display:block;width:100%;height:70px}
 .range{display:flex;flex-direction:column;gap:28px;padding-top:40px;padding-bottom:72px}.range h3{font-size:34px;text-align:center;margin-top:16px}
 .xmas{position:relative;background:var(--red);border-radius:48px;padding:44px 28px 36px;display:flex;flex-direction:column;gap:22px;overflow:hidden}
+/* Happy New Year 2027 theme (body.nyr, from 26 Dec 2026) */
+.nyr .ribbon{background:var(--navy);color:var(--yel)}.nyr .tag{background:var(--navy);color:var(--yel)}
+.conf .sn{border-radius:2px;animation-name:conf}@keyframes conf{0%{transform:translateY(-30px) rotate(0);opacity:0}10%{opacity:.95}100%{transform:translateY(1100px) translateX(40px) rotate(720deg);opacity:0}}
+.xmas.ny{background:var(--navy)}.ny .xh p{max-width:680px;margin:10px auto 0;line-height:1.5}.ny .btn.white{color:var(--navy)}
+.soonc{cursor:default}.soonc:hover{transform:none}.soonc .ball{font:600 20px/1.1 Fredoka,sans-serif;padding:18px;text-align:center}
+.seas{text-align:center;margin:-18px 0 0;color:#6b5e6e}
 .xh{position:relative;text-align:center}.lim{color:var(--yel);font-weight:700;letter-spacing:.1em;font-size:14px}.xh h2{color:#fff;font-size:56px}.xh p{color:#fff;margin:6px 0 0;font-size:17px}
 .sh{text-align:center}.sh h2{font-size:56px}.sh span{color:#6b5e6e}
 .grid{position:relative;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px}

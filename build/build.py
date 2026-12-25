@@ -3,7 +3,7 @@ that Alfred edits in the beku° Website admin page (Google Drive JSON).
 If the settings file cannot be read, build/defaults.json is used, so the site never breaks.
 Run from the repo root:  python3 build/build.py
 """
-import json, os, re, io, random, hashlib, urllib.parse, urllib.request, html as H
+import json, os, re, io, random, hashlib, datetime, urllib.parse, urllib.request, html as H
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 B = os.path.join(ROOT, 'build')
@@ -12,6 +12,19 @@ SETTINGS_ID = os.environ.get('SETTINGS_FILE_ID', '').strip()
 
 base = json.load(open(os.path.join(B, 'base.json'), encoding='utf-8'))
 T, EX = base['T'], base['EX']
+
+# Happy New Year 2027 theme: switches on by itself on its start date (Malaysia time), because the site is rebuilt on a schedule.
+NYJ = json.load(open(os.path.join(B, 'theme_newyear.json'), encoding='utf-8'))
+TODAY = os.environ.get('BEKU_TODAY') or (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=8)).strftime('%Y-%m-%d')
+NY = TODAY >= NYJ['from']
+XMAS_RE = re.compile(r'christmas|x-?mas|krismas|santa|圣诞', re.I)
+
+
+def themed(s, k, lang):
+    """Text k in the New Year theme. The admin's own text s stays unless it still talks about Christmas."""
+    return NYJ['T'][lang][k] if NY and (not s or XMAS_RE.search(s)) else s
+
+
 
 
 def fetch(url, timeout=60):
@@ -139,7 +152,12 @@ random.seed(12)
 SN = ['<span class="sn" style="left:%d%%;width:%dpx;height:%dpx;animation-duration:%ds;animation-delay:-%ds"></span>' % (random.randint(1, 99), w, w, random.randint(9, 18), random.randint(0, 18)) for w in [random.choice([4, 5, 6, 8, 10]) for _ in range(40)]]
 SNOW = '<div class="snow" aria-hidden="true">' + ''.join(SN) + '</div>'
 SNOW2 = '<div class="snow" aria-hidden="true">' + ''.join(SN[:18]) + '</div>'
-BUNT = '<div class="bunt" aria-hidden="true">' + ''.join('<span style="border-top-color:%s"></span>' % c for c in ['#d6404a', '#fffdfa', '#2f7d4f', '#fff0a0'] * 12) + '</div>'
+BUNT = '<div class="bunt" aria-hidden="true">' + ''.join('<span style="border-top-color:%s"></span>' % c for c in (['#17558c', '#fffdfa', '#fff0a0', '#ffc6da'] if NY else ['#d6404a', '#fffdfa', '#2f7d4f', '#fff0a0']) * 12) + '</div>'
+if NY:  # confetti instead of snow
+    CONF = ['#fff0a0', '#ffc6da', '#fffdfa', '#d5f0b4', '#ffd2a8']
+    SN = [re.sub(r'height:(\d+)px', lambda m: 'height:%dpx' % (int(m.group(1)) * 2), x).replace('style="', 'style="background:%s;' % CONF[i % 5], 1) for i, x in enumerate(SN)]
+    SNOW = '<div class="snow conf" aria-hidden="true">' + ''.join(SN[:24]) + '</div>'
+    SNOW2 = '<div class="snow conf" aria-hidden="true">' + ''.join(SN[:18]) + '</div>'
 
 
 def WAVE(top, bot, flip=False):
@@ -195,7 +213,8 @@ def page(lang, kind='home'):
     here = P + ('' if kind == 'home' else kind + '/')
     seo = S['seo'][lang]
     hero = (S.get('hero') or {}).get(lang) or {}
-    ribbon = (S.get('ribbon') or {}).get(lang, t['ribbon'])
+    ribbon = themed((S.get('ribbon') or {}).get(lang, t['ribbon']), 'ribbon', lang)
+    ny = NYJ['T'][lang]
     title, desc = seo.get('title') or 'beku°', seo.get('desc') or ''
     if kind != 'home':
         title = '%s · beku° frozen desserts, Johor Bahru' % t[SUBP[kind]]
@@ -212,6 +231,19 @@ def page(lang, kind='home'):
 
     def cat(c):
         return ''.join(card(p) for p in items if p.get('cat') == c)
+
+    soon_cards = ''.join('<div class="scoop soonc"><span class="ball" style="background:%s;color:%s">%s</span><span class="nm" style="color:%s">%s</span><span class="sp" style="color:%s">%s</span></div>' % (
+        c['bg'], c['ink'], e(ny['soon']), c['ink'], e(c['name']), c['ink'], e(c['spec'])) for c in NYJ['coming']) if NY else ''
+
+    def fest(link):  # seasonal box: Christmas, or Happy New Year with the new flavours
+        if NY:
+            fruit = ''.join(card(p) for p in items if p['id'] in ('x113', 'x114', 'x115'))
+            return ('<div class="xmas ny">' + SNOW2 + '<div class="xh"><div class="lim">' + e(ny['nyLim']) + '</div><h2>' + e(ny['nyT']) + '</h2><p>' + e(ny['nyS']) + '</p></div><div class="grid">' + fruit + soon_cards
+                    + '</div><div class="c"><a class="btn white" href="' + wa(ny['nyWa']) + '" target="_blank" rel="noopener">' + e(ny['nyB']) + '</a></div></div>')
+        if not cat('xm'):
+            return ''
+        return ('<div class="xmas">' + SNOW2 + '<div class="xh"><div class="lim">' + e(t['xmLim']) + '</div><h2>' + e(t['xmT']) + '</h2><p>' + e(t['xmS']) + '</p></div><div class="grid">' + cat('xm')
+                + '</div><div class="c"><a class="btn white" href="' + link + '">' + e(t['xmB']) + '</a></div></div>')
 
     pdata = {p['id']: dict(n=p['name'], i=p['img'], bg=p.get('bg') or '#cbe9f8', ink=p.get('ink') or '#17558c', s=p.get('spec') or '', l=p['layers'], f=p['profile'], t=p['tag'], w=wa(t['waP'].replace('{n}', p['name']))) for p in items}
     sfx = '' if kind == 'home' else kind + '/'
@@ -234,22 +266,25 @@ def page(lang, kind='home'):
     qm_items = [(P + 'desserts/', 'heart', t['nD'], 'desserts'), (P + 'how/', 'carton', t['nH'], 'how'), (P + 'about/', 'chef', nA, 'about'), (P + 'clients/', 'globe', t.get('nC') or 'Our clients', 'clients'),
                 (P + 'partners/', 'gift', nP, 'partners'), (P + 'faq/', 'chat', t['nF'], 'faq'), ('/track/', 'truck', t['nT'], 'track')]
     QM = '<nav class="wrap qm qm8" aria-label="Menu">' + ''.join('<a href="%s"%s>%s<span>%s</span></a>' % (h, ' class="on" aria-current="page"' if k == kind else '', QI(ic), e(lb)) for h, ic, lb, k in qm_items) + '<a class="go" href="%s">%s<span>%s</span></a></nav>' % (surl, QI('gift'), e(t['bSample']))
+    hp = ('BK-PG-113', 'BK-PG-115', 'BK-PG-110') if NY else ('BK-PG-109', 'BK-PG-108', 'BK-PG-110')
+    hc = ('#ffc6da', '#17558c') if NY else ('#d6404a', '#2f7d4f')
     if kind == 'home':
         HERO = f'''<section class="wrap hero"><div class="ht">
-<span class="tag">{e(hero.get('tag', t['tag']))}</span>
+<span class="tag">{e(themed(hero.get('tag', t['tag']), 'tag', lang))}</span>
 <h1><span>{e(hero.get('h1a', t['h1a']))}</span><span>{e(hero.get('h1b', t['h1b']))}</span><span>{e(hero.get('h1c', t['h1c']))}</span></h1>
 <p class="sub">{e(hero.get('sub', t['sub']))}</p>
 <div class="btns"><a class="btn" href="{surl}">{e(t['bSample'])}</a><a class="btn light" href="{owa}" target="_blank" rel="noopener">{e(x['orderBtn'])}</a></div>
 <p class="soon">{e(x['soon'])}</p></div>
-<div class="hv"><img class="dr" src="/img/BK-PG-109.webp" alt="" width="130" height="130" style="left:-10px;top:-6px">{orn('#d6404a','30%',34,0)}{orn('#2f7d4f','55%',54,1)}{orn('#fff0a0','78%',24,2)}<img class="dr" src="/img/BK-PG-108.webp" alt="" width="130" height="130" style="right:-6px;top:-10px;animation-delay:-2s">
+<div class="hv"><img class="dr" src="/img/{hp[0]}.webp" alt="" width="130" height="130" style="left:-10px;top:-6px">{orn(hc[0],'30%',34,0)}{orn(hc[1],'55%',54,1)}{orn('#fff0a0','78%',24,2)}<img class="dr" src="/img/{hp[1]}.webp" alt="" width="130" height="130" style="right:-6px;top:-10px;animation-delay:-2s">
 <div class="glance"><h2>{e(t['glance'])}</h2>{''.join(f'<div class="gr"><span>{e(g["k"])}</span><b>{e(g["v"])}</b></div>' for g in t['g'])}</div>
-<img class="dr" src="/img/BK-PG-110.webp" alt="" width="120" height="120" style="right:30px;bottom:-14px;animation-delay:-4s"></div></section></div>''' + WAVE('#cbe9f8', '#fffdfa')
+<img class="dr" src="/img/{hp[2]}.webp" alt="" width="120" height="120" style="right:30px;bottom:-14px;animation-delay:-4s"></div></section></div>''' + WAVE('#cbe9f8', '#fffdfa')
     else:
         HERO = '</div>' + WAVE('#cbe9f8', '#fffdfa') + '<div class="wrap pt"><a class="bk" href="%s">‹ beku°</a><h1>%s</h1></div>' % (P, e(t[SUBP[kind]]))
     RNG = f'''<section id="d" class="wrap range">
-{('<div class="xmas">'+SNOW2+'<div class="xh"><div class="lim">'+e(t['xmLim'])+'</div><h2>'+e(t['xmT'])+'</h2><p>'+e(t['xmS'])+'</p></div><div class="grid">'+cat('xm')+'</div><div class="c"><a class="btn white" href="'+ourl+'">'+e(t['xmB'])+'</a></div></div>') if cat('xm') else ''}
+{'' if NY else fest(ourl)}
 <div class="sh"><h2>{e(t['range'])}</h2><span>{e(t['tap'])}</span></div>
-{('<h3>'+e(t['catPg'])+'</h3><div class="grid">'+cat('pg')+'</div>') if cat('pg') else ''}
+{('<h3>'+e(t['catPg'])+'</h3><div class="grid">'+cat('pg')+soon_cards+'</div>') if cat('pg') else ''}
+{('<h3>'+e(ny['seaT'])+'</h3><p class="seas">'+e(ny['seaS'])+'</p><div class="grid">'+cat('xm')+'</div>') if NY and cat('xm') else ''}
 {('<h3>'+e(t['catBk'])+'</h3><div class="grid">'+cat('bk')+'</div>') if cat('bk') else ''}
 <div class="c btns" style="justify-content:center"><a class="btn" href="{ourl}" target="_blank" rel="noopener">{e(x['orderBtn'])}</a><a class="btn light" href="{CATALOGUE_URL}" target="_blank" rel="noopener">{e(x['catBtn'])}</a></div></section>
 '''
@@ -266,8 +301,8 @@ def page(lang, kind='home'):
 {WAVE('#cbe9f8','#fffdfa',True)}
 '''
     if kind == 'home':
-        xm = cat('xm')
-        BODY = (('<section class="wrap range"><div class="xmas">' + SNOW2 + '<div class="xh"><div class="lim">' + e(t['xmLim']) + '</div><h2>' + e(t['xmT']) + '</h2><p>' + e(t['xmS']) + '</p></div><div class="grid">' + xm + '</div><div class="c"><a class="btn white" href="' + ourl + '">' + e(t['xmB']) + '</a></div></div></section>') if xm else '') \
+        fb = fest(ourl)
+        BODY = (('<section class="wrap range">' + fb + '</section>') if fb else '') \
             + '<div class="wrap c more"><a class="btn" href="%sdesserts/">%s ›</a></div>' % (P, e(t['range'])) + seo_block \
             + '<script>(function(){var m={"#d":"desserts/","#h":"how/","#f":"faq/"}[location.hash];if(m)location.replace("%s"+m)})()</script>' % P
     elif kind == 'desserts':
@@ -298,7 +333,7 @@ def page(lang, kind='home'):
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 <script type="application/ld+json">{json.dumps(LD_SITE, ensure_ascii=False)}</script>
 </head>
-<body>
+<body{' class="nyr"' if NY else ''}>
 <div class="ribbon">{e(ribbon)}</div>
 <div class="top">{SNOW}{BUNT}
 <header><nav class="wrap nav"><a href="{x['path']}" class="logo"><img src="/img/beku-logo-256.webp" alt="beku° frozen desserts" width="52" height="52"></a>
@@ -307,7 +342,7 @@ def page(lang, kind='home'):
 {QM}
 <main>
 {BODY}</main>
-<footer class="foot"><div class="ft">{e(t['foot'])}</div><a class="btn" href="{wa(t['wa'])}" target="_blank" rel="noopener">{e(t['fWa'])}</a><p>{e(EMAIL)} · {e(ADDR)}</p><p class="byca"><a href="{x['path']}about/">by Chaleur Atelier Pâtisserie</a> · <a href="https://www.instagram.com/chaleuratelier_my/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.tiktok.com/@chaleuratelier_my" target="_blank" rel="noopener">TikTok</a> · <a href="https://www.instagram.com/beku_frozendessert/" target="_blank" rel="noopener">beku° Instagram</a></p><p class="sm">{e(t['fLine'])} · <a href="/privacy.html">{e(x['privacy'])}</a></p></footer>
+<footer class="foot"><div class="ft">{e(themed(t['foot'], 'foot', lang))}</div><a class="btn" href="{wa(t['wa'])}" target="_blank" rel="noopener">{e(t['fWa'])}</a><p>{e(EMAIL)} · {e(ADDR)}</p><p class="byca"><a href="{x['path']}about/">by Chaleur Atelier Pâtisserie</a> · <a href="https://www.instagram.com/chaleuratelier_my/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.tiktok.com/@chaleuratelier_my" target="_blank" rel="noopener">TikTok</a> · <a href="https://www.instagram.com/beku_frozendessert/" target="_blank" rel="noopener">beku° Instagram</a></p><p class="sm">{e(t['fLine'])} · <a href="/privacy.html">{e(x['privacy'])}</a></p></footer>
 <dialog id="pd" aria-labelledby="pdn"><button type="button" class="x" aria-label="{e(t['close'])}">×</button><div class="ph"><img id="pdi" alt="" width="220" height="220"></div><div class="pb"><span id="pdt" class="ptag"></span><h3 id="pdn"></h3><div id="pds" class="psp"></div><p><b>{e(t['layers'])}:</b> <span id="pdl"></span></p><p><b>{e(t['flav'])}:</b> <span id="pdf"></span></p><a id="pdo" class="btn" href="{surl}">{e(t['bSample'])}</a><a id="pdw" class="btn green" target="_blank" rel="noopener">{e(t['askThis'])}</a></div></dialog>
 <script>window.BEKU={json.dumps(pdata, ensure_ascii=False)};</script>
 <script src="/app.js" defer></script>
@@ -394,7 +429,7 @@ def intro_page():
 <div class="grid">{''.join(card(p) for p in pg)}</div>
 </div>{foot()}</section>""")
     pages.append(f"""<section class="pg range2"><div class="in">
-{('<div class="xm"><p class="kick">' + IC('snow') + 'seasonal</p><h2>christmas 2026</h2><p class="sub2">' + e(t['xmS']) + '</p><div class="grid g3">' + ''.join(card(p) for p in xm) + '</div></div>') if xm else ''}
+{('<div class="xm"><p class="kick">' + IC('snow') + 'seasonal</p><h2>' + ('festive range' if NY else 'christmas 2026') + '</h2><p class="sub2">' + e(NYJ['T']['en']['seaS'] if NY else t['xmS']) + '</p><div class="grid g3">' + ''.join(card(p) for p in xm) + '</div></div>') if xm else ''}
 {('<p class="kick">' + ('also from our kitchen' if xm else 'the range') + '</p><h2>' + e(t['catBk']) + '</h2><div class="grid g2">' + ''.join(card(p, True) for p in bk) + '</div>') if bk else ''}
 <p class="note">Photos show the real products. Specifications per carton; weights are approximate.</p>
 </div>{foot()}</section>""")
@@ -564,6 +599,9 @@ def about_page():
 
 PCAP = {"en": ["New on our counter ❄️ Petit gâteaux by @beku_frozendessert, made by the pastry team of @chaleuratelier_my. Pork, lard and alcohol free. Come try one today! #bekuatmycafe", "Christmas is on our counter 🎄 Santa, Gingerbread Man and Star by @beku_frozendessert, only for the season. Grab yours before they're gone! #bekuatmycafe"], "zh": ["柜台新品 ❄️ 来自 @beku_frozendessert 的法式小蛋糕，由 @chaleuratelier_my 的甜点团队制作。不含猪肉、猪油和酒精。今天就来尝一块吧！#bekuatmycafe", "圣诞甜点上柜啦 🎄 @beku_frozendessert 的 Santa、Gingerbread Man 和 Star，季节限定，卖完就没了！#bekuatmycafe"], "ms": ["Baru di kaunter kami ❄️ Petit gâteau dari @beku_frozendessert, dibuat oleh pasukan pastri @chaleuratelier_my. Tanpa khinzir, lemak khinzir dan alkohol. Jom cuba hari ini! #bekuatmycafe", "Krismas dah sampai di kaunter kami 🎄 Santa, Gingerbread Man dan Star dari @beku_frozendessert, edisi musim ini sahaja. Cepat, sebelum habis! #bekuatmycafe"]}
 
+if NY:
+    PCAP = {k: [v[0], NYJ['partnerCaptions'][k]] for k, v in PCAP.items()}
+
 
 def partners_page():
     def IC(n):
@@ -675,6 +713,9 @@ for name in ('order', 'track'):
     src = open(os.path.join(B, name + '.html'), encoding='utf-8').read()
     if name == 'order':
         src = src.replace('/*PRODUCTS*/[]', json.dumps(oprods, ensure_ascii=False))
+        if NY:
+            for a, b in (("xm:'Christmas'", "xm:'Seasonal'"), ("xm:'圣诞限定'", "xm:'季节限定'"), ("xm:'Krismas'", "xm:'Bermusim'")):
+                src = src.replace(a, b)
     os.makedirs(os.path.join(ROOT, name), exist_ok=True)
     with open(os.path.join(ROOT, name, 'index.html'), 'w', encoding='utf-8') as f:
         f.write(src)
