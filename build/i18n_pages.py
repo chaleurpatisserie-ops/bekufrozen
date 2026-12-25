@@ -23,7 +23,7 @@ T = [
     ('Director &amp; Executive Chef, Chaleur Atelier F&amp;B', 'Chaleur Atelier F&amp;B 董事兼行政总厨', 'Pengarah &amp; Cef Eksekutif, Chaleur Atelier F&amp;B'),
     ('An expert in dessert production and in the frozen dessert chain, from the kitchen to your freezer. Chef Alfred builds every beku° recipe on natural ingredients with no additives, so each dessert freezes well and tastes the way it should after thawing.', '甜点生产与冷冻甜点供应链专家，从厨房到您的冷冻柜全程把关。Alfred 主厨的每一款 beku° 配方都以天然原料为基础、无添加，让甜点冷冻得好，解冻后依然是应有的味道。', 'Pakar dalam pengeluaran pencuci mulut dan rantaian pencuci mulut sejuk beku, dari dapur ke peti sejuk beku anda. Cef Alfred membina setiap resipi beku° dengan bahan semula jadi tanpa bahan tambahan, supaya setiap pencuci mulut beku dengan baik dan rasanya tetap seperti sepatutnya selepas nyahbeku.'),
     # menu + header
-    ('Order online', '在线下单', 'Pesan dalam talian'),
+    ('Order online', '在线下单', 'Order dalam talian'),
     ('Sample box · RM50', '样品盒 · RM50', 'Kotak sampel · RM50'),
     ('>Desserts<', '>甜点<', '>Pencuci mulut<'),
     ('>How it works<', '>如何运作<', '>Cara ia berfungsi<'),
@@ -31,7 +31,6 @@ T = [
     ('>Our clients<', '>我们的客户<', '>Pelanggan kami<'),
     ('>For partners<', '>合作伙伴专区<', '>Untuk rakan niaga<'),
     ('>FAQ<', '>常见问题<', '>Soalan<'),
-    ('>Track order<', '>追踪订单<', '>Jejak order<'),
     ('aria-label="Menu"', 'aria-label="菜单"', 'aria-label="Menu"'),
     # titles / descriptions
     ('About us · Chaleur Atelier, the pâtisserie behind beku°', '关于我们 · beku° 背后的甜点坊 Chaleur Atelier', 'Tentang kami · Chaleur Atelier, pâtisserie di sebalik beku°'),
@@ -100,7 +99,7 @@ T = [
     # sample box CTA
     ('>your counter next?<', '>下一个就是您的柜台？<', '>kaunter anda seterusnya?<'),
     ('start with a sample box · RM50', '先试样品盒 · RM50', 'mula dengan kotak sampel · RM50'),
-    ('Any 4 pieces, free delivery within 30 km of our JB kitchen (RM20 further). The RM50 comes off your first order above RM350 within 1 month.', '任选 4 个，新山厨房 30 公里内免运费（更远收 RM20）。1 个月内首单满 RM350，可抵扣 RM50。', 'Mana-mana 4 biji, penghantaran percuma dalam 30 km dari dapur kami di JB (RM20 jika lebih jauh). RM50 ditolak daripada pesanan pertama anda melebihi RM350 dalam masa 1 bulan.'),
+    ('Any 4 pieces, free delivery in the JB area (elsewhere you pay the delivery cost). The RM50 comes off your first order above RM350 within 1 month.', '任选 4 个，新山地区免运费（其他地区运费由您承担）。1 个月内首单满 RM350，可抵扣 RM50。', 'Mana-mana 4 biji, penghantaran percuma di kawasan JB (kawasan lain, kos penghantaran ditanggung anda). RM50 ditolak daripada pesanan pertama anda melebihi RM350 dalam masa 1 bulan.'),
     ('>Order a sample box<', '>订购样品盒<', '>Pesan kotak sampel<'),
     ('>See all desserts<', '>查看全部甜点<', '>Lihat semua pencuci mulut<'),
     ('beku° is a brand of Chaleur Atelier F&amp;B Sdn. Bhd. · Larkin, Johor Bahru', 'beku° 是 Chaleur Atelier F&amp;B Sdn. Bhd. 旗下品牌 · 新山 Larkin', 'beku° ialah jenama Chaleur Atelier F&amp;B Sdn. Bhd. · Larkin, Johor Bahru'),
@@ -176,7 +175,6 @@ def localize(h, lang, path):
     h = h.replace('href="/"', 'href="%s/"' % pre)
     h = re.sub(r'href="/order/\?([^"]*)"', lambda m: 'href="/order/?%s&lang=%s"' % (m.group(1), lang), h)
     h = h.replace('href="/order/"', 'href="/order/?lang=%s"' % lang)
-    h = h.replace('href="/track/"', 'href="/track/?lang=%s"' % lang)
     h = h.replace('<html lang="en">', '<html lang="%s">' % LANGS[lang]['hl'], 1)
     h = h.replace('<link rel="canonical" href="https://bekufrozen.com%s">' % path, '<link rel="canonical" href="https://bekufrozen.com%s%s">' % (pre, path), 1)
     return h
