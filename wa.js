@@ -73,6 +73,8 @@
   var lastCart='';
   window.bkCart=function(c){var d=me();c.type='web_cart';c.name=c.name||d.contact||'';c.phone=c.phone||d.phone||'';
     var sig=JSON.stringify([c.items,c.q,c.val,c.st,c.o,c.name,c.phone]);if(sig===lastCart)return;lastCart=sig;post(c)};
+  // the order page asks for name + WhatsApp number itself, so it reports the lead here
+  window.bkLead=function(o){o.type='web_lead';ls('bk_asked','answered');post(o)};
   // speed + errors (Alfred 21 Nov 00:35 "add all"): page load time once per page, and the first few script errors
   var LCP=0;try{new PerformanceObserver(function(l){var e=l.getEntries();if(e.length)LCP=e[e.length-1].startTime}).observe({type:'largest-contentful-paint',buffered:true})}catch(x){}
   var nErr=0;function perr(m){if(++nErr>3)return;post({type:'web_perf',k:'error',m:String(m||'').slice(0,200)})}
@@ -82,7 +84,7 @@
     var lcp=Math.round(LCP);
     post({type:'web_perf',k:'load',ms:Math.round(n.loadEventEnd||n.duration),ttfb:Math.round(n.responseStart),dom:Math.round(n.domContentLoadedEventEnd),lcp:lcp,net:(navigator.connection&&navigator.connection.effectiveType)||''})}catch(x){}},1500)});
   // welcome pop-up: once per visitor (answered or skipped)
-  if(ls('bk_asked')||me().phone||/privacy|\/admin\//.test(location.pathname))return;
+  if(ls('bk_asked')||me().phone||/privacy|\/admin\/|^\/order\//.test(location.pathname))return;
   var T={en:['welcome to beku° 👋','We supply cafés, restaurants and resellers, wholesale only. Leave your shop name and WhatsApp number and our team will send you prices and samples.','Your name','WhatsApp number','Business / shop name','Continue','Skip for now','We only use your number to contact you about beku° orders.','Privacy policy','Please fill in your name, WhatsApp number and shop name.','Thank you! We will WhatsApp you soon 🧊','Buying for yourself? Order on GrabFood'],
     zh:['欢迎来到 beku° 👋','我们只批发给咖啡馆、餐厅和经销商。留下店名和 WhatsApp 号码，我们的团队会发给您价格和样品资料。','您的名字','WhatsApp 号码','公司 / 店名','继续','稍后再说','您的号码只用于联系您有关 beku° 的订单。','隐私政策','请填写名字、WhatsApp 号码和店名。','谢谢！我们会尽快通过 WhatsApp 联系您 🧊','买来自己吃？请到 GrabFood 下单'],
     ms:['selamat datang ke beku° 👋','Kami borong sahaja, untuk kafe, restoran dan reseller. Tinggalkan nama kedai dan nombor WhatsApp anda, pasukan kami akan hantar harga dan maklumat sampel.','Nama anda','Nombor WhatsApp','Nama perniagaan / kedai','Teruskan','Langkau dulu','Nombor anda hanya digunakan untuk menghubungi anda tentang order beku°.','Dasar privasi','Sila isi nama, nombor WhatsApp dan nama kedai.','Terima kasih! Kami akan WhatsApp anda tidak lama lagi 🧊','Nak makan sendiri? Order di GrabFood']};
@@ -107,7 +109,7 @@
     w.querySelector('.sk').onclick=function(){ls('bk_asked','skipped');w.remove();try{window.bkT&&bkT('click','Welcome pop-up skipped')}catch(e){}};
     f.onsubmit=function(e){e.preventDefault();var n=f.n.value.trim(),p=f.p.value.replace(/[^\d+]/g,''),b=f.b.value.trim();
       if(!n||!b||p.replace(/\D/g,'').length<9){w.querySelector('.er').textContent=t[9];return}
-      var d=me();d.contact=d.contact||n;d.phone=d.phone||f.p.value.trim();if(b&&!d.company)d.company=b;ls('beku_details',JSON.stringify(d));ls('bk_asked','answered');
+      var d=me();d.contact=d.contact||n;d.phone=d.phone||f.p.value.trim();if(b&&!d.shop)d.shop=b;ls('beku_details',JSON.stringify(d));ls('bk_asked','answered');
       post({type:'web_lead',name:n,phone:p,biz:b});try{window.bkT&&bkT('click','Welcome pop-up answered')}catch(e){}
       f.innerHTML='<img src="/img/beku-logo-256.webp" alt=""><h2>'+t[10]+'</h2>';setTimeout(function(){w.remove()},1600)};
     setTimeout(function(){try{f.n.focus({preventScroll:true})}catch(e){}},50);

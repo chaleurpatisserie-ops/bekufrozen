@@ -32,7 +32,7 @@
     },
     {
      "k": "Minimum",
-     "v": "By area · Johor: RM300, RM20 fee below"
+     "v": "From RM300 in Johor · by area"
     },
     {
      "k": "Lead time",
@@ -44,7 +44,7 @@
     },
     {
      "k": "Payment",
-     "v": "FPX · card · DuitNow QR"
+     "v": "FPX · card · Google Pay · Apple Pay"
     }
    ],
    "xmLim": "LIMITED · WHILE STOCKS LAST",
@@ -65,8 +65,8 @@
     },
     {
      "n": 2,
-     "t": "order on WhatsApp",
-     "d": "Tell us the cartons you need on WhatsApp. We confirm your order and send the invoice."
+     "t": "order online",
+     "d": "Pick your cartons from today's stock and pay online. Or order on WhatsApp."
     },
     {
      "n": 3,
@@ -100,23 +100,23 @@
     },
     {
      "q": "What is the minimum order?",
-     "a": "It depends on your area. Johor: RM300 for free delivery, and below RM300 a RM20 delivery fee applies. Other areas have their own minimum. Ask us on WhatsApp for the order terms for your area."
+     "a": "Free delivery from RM300 in Johor, RM500 to Muar, Tangkak, Segamat, Batu Pahat, Melaka, Negeri Sembilan, KL, Putrajaya and Selangor, and RM600 to Perak, Penang, Kedah, Perlis, Pahang, Terengganu and Kelantan. Below the minimum, a delivery fee applies: RM20, RM40 or RM50 for these areas. First order outside the Johor Bahru area: 30% off that fee."
     },
     {
      "q": "Can I buy for myself?",
-     "a": "beku° is wholesale only, for cafés, restaurants, hotels, caterers and resellers. If you want our cakes for yourself, order them on GrabFood: search \"Beku° Frozen Cakes & Desserts\" (Johor Bahru)."
+     "a": "Yes, if you buy full cartons and pay first. You do not need a company: we give you a cash bill. If you only want a few pieces, order on GrabFood: search \"Beku° Frozen Cakes & Desserts\" (Johor Bahru). Sample boxes are for businesses only."
     },
     {
      "q": "Can I try first?",
-     "a": "Yes. The sample box is any 4 pieces for RM50, credited on your first order above RM350 within 1 month. Want to try more? The tester box is any 10 pieces for RM100, ordered on WhatsApp. Both are paid in advance. The sample box delivers free within 30 km of our kitchen in Johor Bahru (RM20 further away); the tester box has no delivery fee."
+     "a": "Yes. The sample box is any 4 pieces for RM50, credited on your first order above RM350 within 1 month. Want to try more? The tester box is any 10 pieces for RM100, ordered on WhatsApp. Both are paid in advance. Sample box delivery is free in the Johor Bahru area. Elsewhere you pay the delivery cost. Ask us on WhatsApp."
     },
     {
      "q": "Where do you deliver?",
-     "a": "Across Peninsular Malaysia, delivered frozen. Delivery only, no self-pickup. Ask us on WhatsApp for the minimum order and fee for your area."
+     "a": "Across Peninsular Malaysia, delivered frozen, Monday to Friday. Delivery only, no self-pickup. The minimum order depends on your area (see above)."
     },
     {
      "q": "How do I pay?",
-     "a": "Sample box: online by FPX, card, Google Pay or Apple Pay, or DuitNow QR on WhatsApp. Carton orders: on WhatsApp, we send the invoice with the payment details. New customers pay before delivery."
+     "a": "Order cartons online and pay by FPX, card, Google Pay or Apple Pay. If you prefer a bank transfer, order on WhatsApp and we send the payment details. All orders are paid before delivery."
     },
     {
      "q": "Are they pork, lard and alcohol free?",
@@ -167,7 +167,7 @@
     },
     {
      "k": "最低消费",
-     "v": "按地区 · 柔佛：满 RM300 免运费，未满收 RM20"
+     "v": "柔佛 RM300 起 · 按地区"
     },
     {
      "k": "备货时间",
@@ -179,7 +179,7 @@
     },
     {
      "k": "付款",
-     "v": "FPX · 信用卡 · DuitNow QR"
+     "v": "FPX · 信用卡 · Google Pay · Apple Pay"
     }
    ],
    "xmLim": "限量 · 售完即止",
@@ -200,8 +200,8 @@
     },
     {
      "n": 2,
-     "t": "在 WhatsApp 下单",
-     "d": "在 WhatsApp 告诉我们需要的箱数，我们确认订单并发送发票。"
+     "t": "在线下单",
+     "d": "按今日库存选购整箱并在线付款，也可以在 WhatsApp 下单。"
     },
     {
      "n": 3,
@@ -235,23 +235,23 @@
     },
     {
      "q": "最低消费是多少？",
-     "a": "视地区而定。柔佛：满 RM300 免运费，未满 RM300 收取 RM20 运费。其他地区有各自的最低订量，请在 WhatsApp 询问您所在地区的订购条款。"
+     "a": "免运费最低订量：柔佛 RM300；麻坡、东甲、昔加末、峇株巴辖、马六甲、森美兰、吉隆坡、布城和雪兰莪 RM500；霹雳、槟城、吉打、玻璃市、彭亨、登嘉楼和吉兰丹 RM600。未达最低订量，按以上地区分别收取 RM20、RM40 或 RM50 运费。新山以外地区首次订购，未达门槛的运费减 30%。"
     },
     {
      "q": "可以买来自己吃吗？",
-     "a": "beku° 只做批发，供应咖啡馆、餐厅、酒店、餐饮承办商和经销商。想自己吃，请在 GrabFood 搜索 “Beku° Frozen Cakes & Desserts”（新山）下单。"
+     "a": "可以，只要整箱购买并先付款。不需要公司资料，我们会开现金单给您。只想买几个的话，请在 GrabFood 搜索 “Beku° Frozen Cakes & Desserts”（新山）下单。样品盒只供商家订购。"
     },
     {
      "q": "可以先试吃吗？",
-     "a": "可以。样品盒任选 4 个 RM50，1 个月内首次订单满 RM350 以上可抵扣。想多试几款？试吃盒任选 10 个 RM100，在 WhatsApp 下单。两者均需预付。样品盒距离新山厨房 30 公里内免运费（更远收 RM20）；试吃盒免运费。"
+     "a": "可以。样品盒任选 4 个 RM50，1 个月内首次订单满 RM350 以上可抵扣。想多试几款？试吃盒任选 10 个 RM100，在 WhatsApp 下单。两者均需预付。样品盒新山地区免运费，其他地区运费由您承担，请在 WhatsApp 询问。"
     },
     {
      "q": "配送到哪里？",
-     "a": "马来西亚半岛各地，冷冻配送。只送货，不设自取。请在 WhatsApp 询问您所在地区的最低订量和运费。"
+     "a": "马来西亚半岛各地，星期一至五冷冻配送。只送货，不设自取。最低订量按地区而定（见上）。"
     },
     {
      "q": "怎么付款？",
-     "a": "样品盒：在线用 FPX、信用卡、Google Pay 或 Apple Pay，或在 WhatsApp 用 DuitNow QR。整箱订单：在 WhatsApp 下单，我们发送附付款资料的发票。新客户需在送货前付款。"
+     "a": "整箱可在线下单，用 FPX、信用卡、Google Pay 或 Apple Pay 付款。想用银行转账，请在 WhatsApp 下单，我们会发送付款资料。所有订单需在送货前付款。"
     },
     {
      "q": "不含猪肉、猪油和酒精吗？",
@@ -302,7 +302,7 @@
     },
     {
      "k": "Minimum",
-     "v": "Ikut kawasan · Johor: RM300, caj RM20 bawah"
+     "v": "Dari RM300 di Johor · ikut kawasan"
     },
     {
      "k": "Tempoh",
@@ -314,7 +314,7 @@
     },
     {
      "k": "Bayaran",
-     "v": "FPX · kad · DuitNow QR"
+     "v": "FPX · kad · Google Pay · Apple Pay"
     }
    ],
    "xmLim": "TERHAD · SEMENTARA STOK MASIH ADA",
@@ -335,8 +335,8 @@
     },
     {
      "n": 2,
-     "t": "order di WhatsApp",
-     "d": "Beritahu kami karton yang anda perlukan di WhatsApp. Kami sahkan order anda dan hantar invois."
+     "t": "order dalam talian",
+     "d": "Pilih karton daripada stok hari ini dan bayar dalam talian. Atau order di WhatsApp."
     },
     {
      "n": 3,
@@ -370,23 +370,23 @@
     },
     {
      "q": "Berapa order minimum?",
-     "a": "Ikut kawasan anda. Johor: RM300 untuk penghantaran percuma, bawah RM300 caj RM20. Kawasan lain ada minimum sendiri. Tanya kami di WhatsApp tentang terma order untuk kawasan anda."
+     "a": "Penghantaran percuma dari RM300 di Johor, RM500 ke Muar, Tangkak, Segamat, Batu Pahat, Melaka, Negeri Sembilan, KL, Putrajaya dan Selangor, dan RM600 ke Perak, Pulau Pinang, Kedah, Perlis, Pahang, Terengganu dan Kelantan. Bawah minimum, caj penghantaran RM20, RM40 atau RM50 mengikut kawasan di atas. Order pertama di luar kawasan Johor Bahru: diskaun 30% untuk caj itu."
     },
     {
      "q": "Boleh beli untuk makan sendiri?",
-     "a": "beku° borong sahaja, untuk kafe, restoran, hotel, katering dan reseller. Kalau nak makan sendiri, order di GrabFood: cari \"Beku° Frozen Cakes & Desserts\" (Johor Bahru)."
+     "a": "Boleh, jika anda beli karton penuh dan bayar dahulu. Tidak perlu syarikat: kami beri bil tunai. Kalau nak beberapa biji sahaja, order di GrabFood: cari \"Beku° Frozen Cakes & Desserts\" (Johor Bahru). Kotak sampel untuk perniagaan sahaja."
     },
     {
      "q": "Boleh cuba dulu?",
-     "a": "Boleh. Kotak sampel mana-mana 4 biji RM50, dikreditkan pada order pertama melebihi RM350 dalam 1 bulan. Nak cuba lebih? Kotak penguji mana-mana 10 biji RM100, order di WhatsApp. Kedua-duanya dibayar dahulu. Kotak sampel percuma dihantar dalam 30 km dari dapur kami di Johor Bahru (RM20 jika lebih jauh); kotak penguji tanpa caj penghantaran."
+     "a": "Boleh. Kotak sampel mana-mana 4 biji RM50, dikreditkan pada order pertama melebihi RM350 dalam 1 bulan. Nak cuba lebih? Kotak penguji mana-mana 10 biji RM100, order di WhatsApp. Kedua-duanya dibayar dahulu. Penghantaran kotak sampel percuma di kawasan Johor Bahru. Kawasan lain, kos penghantaran ditanggung anda. Tanya kami di WhatsApp."
     },
     {
      "q": "Hantar ke mana?",
-     "a": "Seluruh Semenanjung Malaysia, dihantar beku. Penghantaran sahaja, tiada ambil sendiri. Tanya kami di WhatsApp tentang order minimum dan caj untuk kawasan anda."
+     "a": "Seluruh Semenanjung Malaysia, dihantar beku, Isnin hingga Jumaat. Penghantaran sahaja, tiada ambil sendiri. Order minimum ikut kawasan anda (lihat di atas)."
     },
     {
      "q": "Bagaimana bayar?",
-     "a": "Kotak sampel: dalam talian dengan FPX, kad, Google Pay atau Apple Pay, atau DuitNow QR di WhatsApp. Order karton: di WhatsApp, kami hantar invois bersama butiran bayaran. Pelanggan baharu bayar sebelum penghantaran."
+     "a": "Order karton dalam talian dan bayar dengan FPX, kad, Google Pay atau Apple Pay. Jika mahu pindahan bank, order di WhatsApp dan kami hantar butiran bayaran. Semua order dibayar sebelum penghantaran."
     },
     {
      "q": "Tanpa khinzir, lemak khinzir dan alkohol?",
@@ -412,9 +412,9 @@
    "hl": "en",
    "orderWa": "Hi BEKU, I found you on your website and I'd like to place an order for my business.",
    "sampleWa": "Hi BEKU, I found you on your website and I'd like to order a sample box (any 4 pieces, RM50).",
-   "orderBtn": "Order on WhatsApp",
+   "orderBtn": "Order online",
    "privacy": "Privacy policy",
-   "soon": "Start with a sample box online · order cartons on WhatsApp · delivered frozen across Peninsular Malaysia.",
+   "soon": "Order cartons online from today's stock, or start with a sample box. Delivered frozen across Peninsular Malaysia.",
    "catBtn": "Download catalogue (PDF)"
   },
   "zh": {
@@ -422,9 +422,9 @@
    "hl": "zh-Hans",
    "orderWa": "你好 BEKU，我在你们的网站上看到你们，想为我的生意下单。",
    "sampleWa": "你好 BEKU，我在你们的网站上看到你们，想订一个样品盒（任选 4 个，RM50）。",
-   "orderBtn": "在 WhatsApp 下单",
+   "orderBtn": "在线下单",
    "privacy": "隐私政策",
-   "soon": "先在线订样品盒 · 整箱在 WhatsApp 下单 · 冷冻配送至马来西亚半岛。",
+   "soon": "按今日库存在线订购整箱，或先试样品盒。冷冻配送至马来西亚半岛。",
    "catBtn": "下载产品目录 (PDF)"
   },
   "ms": {
@@ -432,9 +432,9 @@
    "hl": "ms",
    "orderWa": "Hi BEKU, saya jumpa anda di laman web dan ingin membuat order untuk perniagaan saya.",
    "sampleWa": "Hi BEKU, saya jumpa anda di laman web dan ingin order kotak sampel (mana-mana 4 biji, RM50).",
-   "orderBtn": "Order di WhatsApp",
+   "orderBtn": "Order dalam talian",
    "privacy": "Dasar privasi",
-   "soon": "Mulakan dengan kotak sampel dalam talian · order karton di WhatsApp · dihantar beku ke seluruh Semenanjung Malaysia.",
+   "soon": "Order karton dalam talian daripada stok hari ini, atau mula dengan kotak sampel. Dihantar beku ke seluruh Semenanjung Malaysia.",
    "catBtn": "Muat turun katalog (PDF)"
   }
  }
