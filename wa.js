@@ -1,7 +1,7 @@
 /* beku° floating WhatsApp button – general enquiries (Alfred 18 Nov 20:03) */
 (function(){
   var N='60143490928';
-  var T={en:['Ask us on WhatsApp','Hi BEKU, I have a question.'],zh:['WhatsApp 询问','你好 BEKU，我想询问一下。'],ms:['Tanya kami di WhatsApp','Hi BEKU, saya ada pertanyaan.']};
+  var T={en:['Ask us on WhatsApp','Hi BEKU, I have a question for my café / restaurant.'],zh:['WhatsApp 询问','你好 BEKU，我开咖啡馆/餐厅，想询问一下。'],ms:['Tanya kami di WhatsApp','Hi BEKU, saya ada kafe/restoran dan ada pertanyaan.']};
   function lg(){var l=(document.documentElement.lang||'en').slice(0,2);return T[l]?l:'en'}
   var s=document.createElement('style');
   s.textContent='.wafab{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:50;display:flex;align-items:center;gap:10px;text-decoration:none;font:700 15px "DM Sans",sans-serif}'+
@@ -83,9 +83,9 @@
     post({type:'web_perf',k:'load',ms:Math.round(n.loadEventEnd||n.duration),ttfb:Math.round(n.responseStart),dom:Math.round(n.domContentLoadedEventEnd),lcp:lcp,net:(navigator.connection&&navigator.connection.effectiveType)||''})}catch(x){}},1500)});
   // welcome pop-up: once per visitor (answered or skipped)
   if(ls('bk_asked')||me().phone||/privacy|\/admin\//.test(location.pathname))return;
-  var T={en:['welcome to beku° 👋','Leave your name and WhatsApp number and our team will send you prices, samples and our Christmas specials.','Your name','WhatsApp number','Business / shop name (optional)','Continue','Skip for now','We only use your number to contact you about beku° orders.','Privacy policy','Please fill in your name and a WhatsApp number.','Thank you! We will WhatsApp you soon 🧊'],
-    zh:['欢迎来到 beku° 👋','留下您的名字和 WhatsApp 号码，我们的团队会发给您价格、样品和圣诞特别款。','您的名字','WhatsApp 号码','公司 / 店名（选填）','继续','稍后再说','您的号码只用于联系您有关 beku° 的订单。','隐私政策','请填写名字和 WhatsApp 号码。','谢谢！我们会尽快通过 WhatsApp 联系您 🧊'],
-    ms:['selamat datang ke beku° 👋','Tinggalkan nama dan nombor WhatsApp anda, pasukan kami akan hantar harga, sampel dan menu Krismas kami.','Nama anda','Nombor WhatsApp','Nama perniagaan / kedai (pilihan)','Teruskan','Langkau dulu','Nombor anda hanya digunakan untuk menghubungi anda tentang order beku°.','Dasar privasi','Sila isi nama dan nombor WhatsApp.','Terima kasih! Kami akan WhatsApp anda tidak lama lagi 🧊']};
+  var T={en:['welcome to beku° 👋','We supply cafés, restaurants and resellers, wholesale only. Leave your shop name and WhatsApp number and our team will send you prices and samples.','Your name','WhatsApp number','Business / shop name','Continue','Skip for now','We only use your number to contact you about beku° orders.','Privacy policy','Please fill in your name, WhatsApp number and shop name.','Thank you! We will WhatsApp you soon 🧊','Buying for yourself? Order on GrabFood'],
+    zh:['欢迎来到 beku° 👋','我们只批发给咖啡馆、餐厅和经销商。留下店名和 WhatsApp 号码，我们的团队会发给您价格和样品资料。','您的名字','WhatsApp 号码','公司 / 店名','继续','稍后再说','您的号码只用于联系您有关 beku° 的订单。','隐私政策','请填写名字、WhatsApp 号码和店名。','谢谢！我们会尽快通过 WhatsApp 联系您 🧊','买来自己吃？请到 GrabFood 下单'],
+    ms:['selamat datang ke beku° 👋','Kami borong sahaja, untuk kafe, restoran dan reseller. Tinggalkan nama kedai dan nombor WhatsApp anda, pasukan kami akan hantar harga dan maklumat sampel.','Nama anda','Nombor WhatsApp','Nama perniagaan / kedai','Teruskan','Langkau dulu','Nombor anda hanya digunakan untuk menghubungi anda tentang order beku°.','Dasar privasi','Sila isi nama, nombor WhatsApp dan nama kedai.','Terima kasih! Kami akan WhatsApp anda tidak lama lagi 🧊','Nak makan sendiri? Order di GrabFood']};
   function show(){
     if(ls('bk_asked')||document.getElementById('bkw'))return;var t=T[lg()];
     var st=document.createElement('style');st.textContent='#bkw{position:fixed;inset:0;z-index:2147483000;background:rgba(15,45,75,.55);display:flex;align-items:center;justify-content:center;padding:18px;font-family:"DM Sans",system-ui,sans-serif}'
@@ -100,13 +100,13 @@
     var w=document.createElement('div');w.id='bkw';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');w.setAttribute('aria-label',t[0]);
     w.innerHTML='<form class="bx" novalidate><img src="/img/beku-logo-256.webp" alt=""><h2>'+t[0]+'</h2><p>'+t[1]+'</p>'
       +'<input name="n" autocomplete="name" placeholder="'+t[2]+'" required><input name="p" type="tel" inputmode="tel" autocomplete="tel" placeholder="'+t[3]+' · 012 345 6789" required>'
-      +'<input name="b" autocomplete="organization" placeholder="'+t[4]+'"><div class="er"></div><button class="go" type="submit">'+t[5]+'</button>'
-      +'<button class="sk" type="button">'+t[6]+'</button><p class="nt">'+t[7]+' <a href="/privacy.html">'+t[8]+'</a></p></form>';
+      +'<input name="b" autocomplete="organization" placeholder="'+t[4]+'" required><div class="er"></div><button class="go" type="submit">'+t[5]+'</button>'
+      +'<button class="sk" type="button">'+t[6]+'</button><p class="nt"><a href="https://food.grab.com/my/en/restaurant/online-delivery/1-C8LGLELYJ34KJ6" target="_blank" rel="noopener">'+t[11]+'</a></p><p class="nt">'+t[7]+' <a href="/privacy.html">'+t[8]+'</a></p></form>';
     document.body.appendChild(w);ls('bk_asked','shown');try{window.bkT&&bkT('click','Welcome pop-up shown')}catch(e){}
     var f=w.querySelector('form');
     w.querySelector('.sk').onclick=function(){ls('bk_asked','skipped');w.remove();try{window.bkT&&bkT('click','Welcome pop-up skipped')}catch(e){}};
     f.onsubmit=function(e){e.preventDefault();var n=f.n.value.trim(),p=f.p.value.replace(/[^\d+]/g,''),b=f.b.value.trim();
-      if(!n||p.replace(/\D/g,'').length<9){w.querySelector('.er').textContent=t[9];return}
+      if(!n||!b||p.replace(/\D/g,'').length<9){w.querySelector('.er').textContent=t[9];return}
       var d=me();d.contact=d.contact||n;d.phone=d.phone||f.p.value.trim();if(b&&!d.company)d.company=b;ls('beku_details',JSON.stringify(d));ls('bk_asked','answered');
       post({type:'web_lead',name:n,phone:p,biz:b});try{window.bkT&&bkT('click','Welcome pop-up answered')}catch(e){}
       f.innerHTML='<img src="/img/beku-logo-256.webp" alt=""><h2>'+t[10]+'</h2>';setTimeout(function(){w.remove()},1600)};
