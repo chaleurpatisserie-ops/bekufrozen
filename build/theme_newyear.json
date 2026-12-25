@@ -1,0 +1,51 @@
+{
+ "_note": "Happy New Year 2027 theme (Alfred, 25 Dec 2026: 'on 26th, change the theme to happy new year 2027. more flavour selection is coming'). build.py uses it from 'from' (Malaysia date). A ribbon or hero tag that Alfred writes in the admin wins, unless it still talks about Christmas.",
+ "from": "2026-12-26",
+ "coming": [{"name": "Tiramisu", "bg": "#efd9c8", "ink": "#6a3416", "spec": "110 G ±"}],
+ "T": {
+  "en": {
+   "ribbon": "happy new year 2027 · more flavours are coming to beku°",
+   "tag": "happy new year 2027 · fresh flavours for your counter",
+   "nyLim": "NEW YEAR · NEW FLAVOURS",
+   "nyT": "happy new year 2027",
+   "nyS": "More flavours are on the way for your dessert counter. Start the year with our crunchy Fruit Series. Tiramisu is coming soon.",
+   "nyB": "Ask about new flavours",
+   "nyWa": "Hi BEKU, please tell me more about your new flavours for 2027 for my business.",
+   "soon": "coming soon",
+   "seaT": "seasonal",
+   "seaS": "From our festive range, while stocks last.",
+   "foot": "here's to a cool 2027, chef."
+  },
+  "zh": {
+   "ribbon": "2027 新年快乐 · beku° 更多新口味即将推出",
+   "tag": "2027 新年快乐 · 为您的柜台添新口味",
+   "nyLim": "新年 · 新口味",
+   "nyT": "2027 新年快乐",
+   "nyS": "更多新口味正在路上。新的一年，先从脆壳水果系列开始，Tiramisu 即将推出。",
+   "nyB": "咨询新口味",
+   "nyWa": "你好 BEKU，我想了解你们 2027 年的新口味，用于我的生意。",
+   "soon": "即将推出",
+   "seaT": "季节限定",
+   "seaS": "节日系列，售完即止。",
+   "foot": "2027，继续冷静出品，大厨。"
+  },
+  "ms": {
+   "ribbon": "selamat tahun baru 2027 · lebih banyak perisa akan datang di beku°",
+   "tag": "selamat tahun baru 2027 · perisa baharu untuk kaunter anda",
+   "nyLim": "TAHUN BARU · PERISA BAHARU",
+   "nyT": "selamat tahun baru 2027",
+   "nyS": "Lebih banyak perisa akan datang untuk kaunter pencuci mulut anda. Mulakan tahun ini dengan Siri Buah kami yang rangup. Tiramisu akan datang tidak lama lagi.",
+   "nyB": "Tanya tentang perisa baharu",
+   "nyWa": "Hi BEKU, saya ingin tahu tentang perisa baharu 2027 untuk perniagaan saya.",
+   "soon": "akan datang",
+   "seaT": "bermusim",
+   "seaS": "Daripada koleksi perayaan kami, sementara stok masih ada.",
+   "foot": "semoga 2027 anda cool, chef."
+  }
+ },
+ "partnerCaptions": {
+  "en": "New year, new treats on our counter ✨ Petit gâteaux by @beku_frozendessert. Come and pick your first dessert of 2027! #bekuatmycafe",
+  "zh": "新年新甜点上柜啦 ✨ 来自 @beku_frozendessert 的法式小蛋糕，来挑您 2027 年的第一份甜点吧！#bekuatmycafe",
+  "ms": "Tahun baru, pencuci mulut baharu di kaunter kami ✨ Petit gâteau dari @beku_frozendessert. Jom pilih pencuci mulut pertama anda untuk 2027! #bekuatmycafe"
+ }
+}
