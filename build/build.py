@@ -257,7 +257,7 @@ def page(lang, kind='home'):
     owa, swa = wa(x['orderWa']), wa(x['sampleWa'])
     lq = '' if lang == 'en' else 'lang=' + lang
     surl = '/order/?mode=sample' + ('&' + lq if lq else '')   # sample box page
-    ourl = '/order/' + ('?' + lq if lq else '')   # carton orders online again (Alfred 25 Dec 2026: businesses only, pay first, live stock, no tracking)
+    ourl = '/order/' + ('?' + lq if lq else '')   # carton orders online again (Alfred 25 Dec 2026: cartons only, pay first, no business needed, live stock, no tracking)
     chips = [c.strip() for c in (seo.get('chips') or '').split(',') if c.strip()]
     seo_block = ''
     if seo.get('heading') or seo.get('text'):

@@ -100,11 +100,11 @@
     },
     {
      "q": "What is the minimum order?",
-     "a": "Free delivery from RM300 in Johor, RM500 to Muar, Tangkak, Segamat, Batu Pahat, Melaka, Negeri Sembilan, KL, Putrajaya and Selangor, and RM600 to Perak, Penang, Kedah, Perlis, Pahang, Terengganu and Kelantan. Below the minimum, a delivery fee applies: RM20, RM40 or RM50 for these areas."
+     "a": "Free delivery from RM300 in Johor, RM500 to Muar, Tangkak, Segamat, Batu Pahat, Melaka, Negeri Sembilan, KL, Putrajaya and Selangor, and RM600 to Perak, Penang, Kedah, Perlis, Pahang, Terengganu and Kelantan. Below the minimum, a delivery fee applies: RM20, RM40 or RM50 for these areas. First order outside the Johor Bahru area: 30% off that fee."
     },
     {
      "q": "Can I buy for myself?",
-     "a": "beku° is wholesale only, for cafés, restaurants, hotels, caterers and resellers. If you want our cakes for yourself, order them on GrabFood: search \"Beku° Frozen Cakes & Desserts\" (Johor Bahru)."
+     "a": "Yes, if you buy full cartons and pay first. You do not need a company: we give you a cash bill. If you only want a few pieces, order on GrabFood: search \"Beku° Frozen Cakes & Desserts\" (Johor Bahru). Sample boxes are for businesses only."
     },
     {
      "q": "Can I try first?",
@@ -235,11 +235,11 @@
     },
     {
      "q": "最低消费是多少？",
-     "a": "免运费最低订量：柔佛 RM300；麻坡、东甲、昔加末、峇株巴辖、马六甲、森美兰、吉隆坡、布城和雪兰莪 RM500；霹雳、槟城、吉打、玻璃市、彭亨、登嘉楼和吉兰丹 RM600。未达最低订量，按以上地区分别收取 RM20、RM40 或 RM50 运费。"
+     "a": "免运费最低订量：柔佛 RM300；麻坡、东甲、昔加末、峇株巴辖、马六甲、森美兰、吉隆坡、布城和雪兰莪 RM500；霹雳、槟城、吉打、玻璃市、彭亨、登嘉楼和吉兰丹 RM600。未达最低订量，按以上地区分别收取 RM20、RM40 或 RM50 运费。新山以外地区首次订购，未达门槛的运费减 30%。"
     },
     {
      "q": "可以买来自己吃吗？",
-     "a": "beku° 只做批发，供应咖啡馆、餐厅、酒店、餐饮承办商和经销商。想自己吃，请在 GrabFood 搜索 “Beku° Frozen Cakes & Desserts”（新山）下单。"
+     "a": "可以，只要整箱购买并先付款。不需要公司资料，我们会开现金单给您。只想买几个的话，请在 GrabFood 搜索 “Beku° Frozen Cakes & Desserts”（新山）下单。样品盒只供商家订购。"
     },
     {
      "q": "可以先试吃吗？",
@@ -370,11 +370,11 @@
     },
     {
      "q": "Berapa order minimum?",
-     "a": "Penghantaran percuma dari RM300 di Johor, RM500 ke Muar, Tangkak, Segamat, Batu Pahat, Melaka, Negeri Sembilan, KL, Putrajaya dan Selangor, dan RM600 ke Perak, Pulau Pinang, Kedah, Perlis, Pahang, Terengganu dan Kelantan. Bawah minimum, caj penghantaran RM20, RM40 atau RM50 mengikut kawasan di atas."
+     "a": "Penghantaran percuma dari RM300 di Johor, RM500 ke Muar, Tangkak, Segamat, Batu Pahat, Melaka, Negeri Sembilan, KL, Putrajaya dan Selangor, dan RM600 ke Perak, Pulau Pinang, Kedah, Perlis, Pahang, Terengganu dan Kelantan. Bawah minimum, caj penghantaran RM20, RM40 atau RM50 mengikut kawasan di atas. Order pertama di luar kawasan Johor Bahru: diskaun 30% untuk caj itu."
     },
     {
      "q": "Boleh beli untuk makan sendiri?",
-     "a": "beku° borong sahaja, untuk kafe, restoran, hotel, katering dan reseller. Kalau nak makan sendiri, order di GrabFood: cari \"Beku° Frozen Cakes & Desserts\" (Johor Bahru)."
+     "a": "Boleh, jika anda beli karton penuh dan bayar dahulu. Tidak perlu syarikat: kami beri bil tunai. Kalau nak beberapa biji sahaja, order di GrabFood: cari \"Beku° Frozen Cakes & Desserts\" (Johor Bahru). Kotak sampel untuk perniagaan sahaja."
     },
     {
      "q": "Boleh cuba dulu?",

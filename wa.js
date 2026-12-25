@@ -73,7 +73,7 @@
   var lastCart='';
   window.bkCart=function(c){var d=me();c.type='web_cart';c.name=c.name||d.contact||'';c.phone=c.phone||d.phone||'';
     var sig=JSON.stringify([c.items,c.q,c.val,c.st,c.o,c.name,c.phone]);if(sig===lastCart)return;lastCart=sig;post(c)};
-  // the order page asks for shop + WhatsApp number itself (25 Dec: businesses only), so it reports the lead here
+  // the order page asks for name + WhatsApp number itself, so it reports the lead here
   window.bkLead=function(o){o.type='web_lead';ls('bk_asked','answered');post(o)};
   // speed + errors (Alfred 21 Nov 00:35 "add all"): page load time once per page, and the first few script errors
   var LCP=0;try{new PerformanceObserver(function(l){var e=l.getEntries();if(e.length)LCP=e[e.length-1].startTime}).observe({type:'largest-contentful-paint',buffered:true})}catch(x){}
@@ -109,7 +109,7 @@
     w.querySelector('.sk').onclick=function(){ls('bk_asked','skipped');w.remove();try{window.bkT&&bkT('click','Welcome pop-up skipped')}catch(e){}};
     f.onsubmit=function(e){e.preventDefault();var n=f.n.value.trim(),p=f.p.value.replace(/[^\d+]/g,''),b=f.b.value.trim();
       if(!n||!b||p.replace(/\D/g,'').length<9){w.querySelector('.er').textContent=t[9];return}
-      var d=me();d.contact=d.contact||n;d.phone=d.phone||f.p.value.trim();if(b&&!d.company)d.company=b;ls('beku_details',JSON.stringify(d));ls('bk_asked','answered');
+      var d=me();d.contact=d.contact||n;d.phone=d.phone||f.p.value.trim();if(b&&!d.shop)d.shop=b;ls('beku_details',JSON.stringify(d));ls('bk_asked','answered');
       post({type:'web_lead',name:n,phone:p,biz:b});try{window.bkT&&bkT('click','Welcome pop-up answered')}catch(e){}
       f.innerHTML='<img src="/img/beku-logo-256.webp" alt=""><h2>'+t[10]+'</h2>';setTimeout(function(){w.remove()},1600)};
     setTimeout(function(){try{f.n.focus({preventScroll:true})}catch(e){}},50);
