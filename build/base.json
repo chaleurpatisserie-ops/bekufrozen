@@ -103,6 +103,10 @@
      "a": "It depends on your area. Johor: RM300 for free delivery, and below RM300 a RM20 delivery fee applies. Other areas have their own minimum. Ask us on WhatsApp for the order terms for your area."
     },
     {
+     "q": "Can I buy for myself?",
+     "a": "beku° is wholesale only, for cafés, restaurants, hotels, caterers and resellers. If you want our cakes for yourself, order them on GrabFood: search \"Beku° Frozen Cakes & Desserts\" (Johor Bahru)."
+    },
+    {
      "q": "Can I try first?",
      "a": "Yes. The sample box is any 4 pieces for RM50, credited on your first order above RM350 within 1 month. Want to try more? The tester box is any 10 pieces for RM100, ordered on WhatsApp. Both are paid in advance. The sample box delivers free within 30 km of our kitchen in Johor Bahru (RM20 further away); the tester box has no delivery fee."
     },
@@ -234,6 +238,10 @@
      "a": "视地区而定。柔佛：满 RM300 免运费，未满 RM300 收取 RM20 运费。其他地区有各自的最低订量，请在 WhatsApp 询问您所在地区的订购条款。"
     },
     {
+     "q": "可以买来自己吃吗？",
+     "a": "beku° 只做批发，供应咖啡馆、餐厅、酒店、餐饮承办商和经销商。想自己吃，请在 GrabFood 搜索 “Beku° Frozen Cakes & Desserts”（新山）下单。"
+    },
+    {
      "q": "可以先试吃吗？",
      "a": "可以。样品盒任选 4 个 RM50，1 个月内首次订单满 RM350 以上可抵扣。想多试几款？试吃盒任选 10 个 RM100，在 WhatsApp 下单。两者均需预付。样品盒距离新山厨房 30 公里内免运费（更远收 RM20）；试吃盒免运费。"
     },
@@ -363,6 +371,10 @@
     {
      "q": "Berapa order minimum?",
      "a": "Ikut kawasan anda. Johor: RM300 untuk penghantaran percuma, bawah RM300 caj RM20. Kawasan lain ada minimum sendiri. Tanya kami di WhatsApp tentang terma order untuk kawasan anda."
+    },
+    {
+     "q": "Boleh beli untuk makan sendiri?",
+     "a": "beku° borong sahaja, untuk kafe, restoran, hotel, katering dan reseller. Kalau nak makan sendiri, order di GrabFood: cari \"Beku° Frozen Cakes & Desserts\" (Johor Bahru)."
     },
     {
      "q": "Boleh cuba dulu?",
