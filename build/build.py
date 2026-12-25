@@ -192,15 +192,15 @@ CATALOGUE_URL = 'https://drive.google.com/file/d/19rUtulJTt0LZ9UKD7zVw_y47GHntAH
 THAW = {
  'en': {'t': 'how to thaw', 'i': 'For our frozen petit gâteaux. Thaw in the chiller only, never at room temperature.',
         'c': [('Carton of 12 pcs', ['Take out only the pieces you need today.', 'Thaw 3–4 hours in the chiller (0–5°C).', 'Once thawed, keep chilled and serve within 3–4 days.']),
-              ('Carton of 6 · individually packed', ['Thaw in its own pack, no need to unwrap.', 'Thaw 3–4 hours in the chiller (0–5°C).', 'Once thawed, keep chilled and serve within 4–5 days.'])],
+              ('Carton of 6 · individually packed', ['Thaw in its own pack, no need to unwrap.', 'Thaw 3–4 hours in the chiller (0–5°C).', 'Once thawed, keep chilled and serve within 3–4 days.'])],
         'n': ['Do not refreeze after thawing.', 'Handmade with no preservatives: over the days after thawing a cake may crack a little or soften. That is normal, not a defect.', 'Serving idea: serve straight from frozen, like an ice-cream dessert.', 'Our bakes (Lemon Pound, Sea-Salt Brownie) are handled differently. Ask us.']},
  'zh': {'t': '解冻方法', 'i': '适用于我们的冷冻法式小蛋糕。只在冷藏柜解冻，切勿室温解冻。',
         'c': [('每箱 12 个', ['只取出当天需要的数量。', '冷藏（0–5°C）解冻 3–4 小时。', '解冻后保持冷藏，3–4 天内食用。']),
-              ('每箱 6 个 · 独立包装', ['连包装一起解冻，无需拆开。', '冷藏（0–5°C）解冻 3–4 小时。', '解冻后保持冷藏，4–5 天内食用。'])],
+              ('每箱 6 个 · 独立包装', ['连包装一起解冻，无需拆开。', '冷藏（0–5°C）解冻 3–4 小时。', '解冻后保持冷藏，3–4 天内食用。'])],
         'n': ['解冻后请勿再次冷冻。', '手工制作、不含防腐剂：解冻后几天内蛋糕可能出现少许裂纹或变软，这是正常现象，并非质量问题。', '食用建议：也可直接冷冻食用，像冰淇淋甜点一样。', '烘焙类产品（柠檬磅蛋糕、海盐布朗尼）处理方式不同，请咨询我们。']},
  'ms': {'t': 'cara nyahbeku', 'i': 'Untuk petit gâteaux sejuk beku kami. Nyahbeku dalam chiller sahaja, bukan pada suhu bilik.',
         'c': [('Karton 12 biji', ['Keluarkan yang perlu untuk hari ini sahaja.', 'Nyahbeku 3–4 jam dalam chiller (0–5°C).', 'Selepas nyahbeku, simpan sejuk dan hidang dalam 3–4 hari.']),
-              ('Karton 6 biji · bungkusan individu', ['Nyahbeku terus dalam bungkusan, tak perlu dibuka.', 'Nyahbeku 3–4 jam dalam chiller (0–5°C).', 'Selepas nyahbeku, simpan sejuk dan hidang dalam 4–5 hari.'])],
+              ('Karton 6 biji · bungkusan individu', ['Nyahbeku terus dalam bungkusan, tak perlu dibuka.', 'Nyahbeku 3–4 jam dalam chiller (0–5°C).', 'Selepas nyahbeku, simpan sejuk dan hidang dalam 3–4 hari.'])],
         'n': ['Jangan bekukan semula selepas nyahbeku.', 'Buatan tangan tanpa pengawet: dalam beberapa hari selepas nyahbeku kek mungkin retak sedikit atau menjadi lembut. Itu normal, bukan kecacatan.', 'Cadangan hidangan: hidang terus sejuk beku, seperti pencuci mulut aiskrim.', 'Produk bakes kami (Lemon Pound, Sea-Salt Brownie) dikendalikan berbeza. Tanya kami.']},
 }
 SUBP = {'desserts': 'nD', 'how': 'nH', 'faq': 'nF'}
