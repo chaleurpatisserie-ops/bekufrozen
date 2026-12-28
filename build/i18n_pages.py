@@ -101,6 +101,8 @@ T = [
     ('start with a sample box · RM50', '先试样品盒 · RM50', 'mula dengan kotak sampel · RM50'),
     ('Any 4 pieces, free delivery in the JB area (elsewhere you pay the delivery cost). The RM50 comes off your first order above RM350 within 1 month.', '任选 4 个，新山地区免运费（其他地区运费由您承担）。1 个月内首单满 RM350，可抵扣 RM50。', 'Mana-mana 4 biji, penghantaran percuma di kawasan JB (kawasan lain, kos penghantaran ditanggung anda). RM50 ditolak daripada pesanan pertama anda melebihi RM350 dalam masa 1 bulan.'),
     ('>Order a sample box<', '>订购样品盒<', '>Pesan kotak sampel<'),
+    ('order by the carton, online', '在线订购整箱', 'order karton dalam talian'),
+    ("See today's stock and prices, pay online, and we deliver frozen across Peninsular Malaysia.", '查看今日库存和价格，在线付款，我们冷冻配送至马来西亚半岛。', 'Lihat stok dan harga hari ini, bayar dalam talian, dan kami hantar beku ke seluruh Semenanjung Malaysia.'),
     ('>See all desserts<', '>查看全部甜点<', '>Lihat semua pencuci mulut<'),
     ('beku° is a brand of Chaleur Atelier F&amp;B Sdn. Bhd. · Larkin, Johor Bahru', 'beku° 是 Chaleur Atelier F&amp;B Sdn. Bhd. 旗下品牌 · 新山 Larkin', 'beku° ialah jenama Chaleur Atelier F&amp;B Sdn. Bhd. · Larkin, Johor Bahru'),
     # clients page

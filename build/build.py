@@ -17,6 +17,28 @@ T, EX = base['T'], base['EX']
 NYJ = json.load(open(os.path.join(B, 'theme_newyear.json'), encoding='utf-8'))
 TODAY = os.environ.get('BEKU_TODAY') or (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=8)).strftime('%Y-%m-%d')
 NY = TODAY >= NYJ['from']
+# Sample box: paused by Alfred on 28 Dec 2026 ("stop the sample thing for now"). To bring it back on every page, change the '0' below to '1'.
+# The bot (WEB_SAMPLES_OPEN) and the edge function web-stock (SAMPLES_OPEN) have the same switch.
+SAMPLES = (os.environ.get('BEKU_SAMPLES') or '0') == '1'
+if not SAMPLES:
+    NOSMP = {
+        'en': {'step': ('pick your desserts', 'See the full range and download the catalogue. Everything is sold by the carton.'), 'faq': 'Can I try first?', 'biz': ' Sample boxes are for businesses only.',
+               'soon': "Order cartons online from today's stock. Delivered frozen across Peninsular Malaysia."},
+        'zh': {'step': ('挑选甜点', '查看全系列甜点并下载产品目录。全部按箱出售。'), 'faq': '可以先试吃吗？', 'biz': '样品盒只供商家订购。', 'soon': '按今日库存在线订购整箱。冷冻配送至马来西亚半岛。'},
+        'ms': {'step': ('pilih pencuci mulut', 'Lihat semua pencuci mulut dan muat turun katalog. Semuanya dijual mengikut karton.'), 'faq': 'Boleh cuba dulu?', 'biz': ' Kotak sampel untuk perniagaan sahaja.',
+               'soon': 'Order karton dalam talian daripada stok hari ini. Dihantar beku ke seluruh Semenanjung Malaysia.'}}
+    for _l, _o in NOSMP.items():
+        T[_l]['steps'][0].update(t=_o['step'][0], d=_o['step'][1])
+        T[_l]['faq'] = [dict(q, a=q['a'].replace(_o['biz'], '')) for q in T[_l]['faq'] if q['q'] != _o['faq']]
+        EX[_l]['soon'] = _o['soon']
+SMP_RE = re.compile(r'\s*(?:Sample box(?:es)?|样品盒|Kotak sampel)[^.。]*[.。]', re.I)
+
+
+def nosmp(s):
+    """Admin text without its sample box sentence, while the sample box is paused."""
+    return s if SAMPLES or not isinstance(s, str) else SMP_RE.sub('', s).strip()
+
+
 XMAS_RE = re.compile(r'christmas|x-?mas|krismas|santa|圣诞', re.I)
 
 
@@ -50,6 +72,8 @@ def load_settings():
 
 
 S = load_settings()
+for _l in S['seo']:
+    S['seo'][_l] = {k: nosmp(v) for k, v in S['seo'][_l].items()}
 # Product text updates kept in the repo (build/product_updates.json), applied only while the admin still has the old text.
 try:
     _pu = json.load(open(os.path.join(B, 'product_updates.json'), encoding='utf-8'))
@@ -269,12 +293,13 @@ def page(lang, kind='home'):
     QM = '<nav class="wrap qm qm8" aria-label="Menu">' + ''.join('<a href="%s"%s>%s<span>%s</span></a>' % (h, ' class="on" aria-current="page"' if k == kind else '', QI(ic), e(lb)) for h, ic, lb, k in qm_items) + '<a class="go" href="%s">%s<span>%s</span></a></nav>' % (ourl, QI('cart'), e(x['orderBtn']))
     hp = ('BK-PG-113', 'BK-PG-115', 'BK-PG-110') if NY else ('BK-PG-109', 'BK-PG-108', 'BK-PG-110')
     hc = ('#ffc6da', '#17558c') if NY else ('#d6404a', '#2f7d4f')
+    hero2 = f'''<a class="btn light" href="{surl}">{e(t['bSample'])}</a>''' if SAMPLES else f'''<a class="btn light" href="{CATALOGUE_URL}" target="_blank" rel="noopener">{e(x['catBtn'])}</a>'''
     if kind == 'home':
         HERO = f'''<section class="wrap hero"><div class="ht">
 <span class="tag">{e(themed(hero.get('tag', t['tag']), 'tag', lang))}</span>
 <h1><span>{e(hero.get('h1a', t['h1a']))}</span><span>{e(hero.get('h1b', t['h1b']))}</span><span>{e(hero.get('h1c', t['h1c']))}</span></h1>
 <p class="sub">{e(hero.get('sub', t['sub']))}</p>
-<div class="btns"><a class="btn" href="{ourl}">{e(x['orderBtn'])}</a><a class="btn light" href="{surl}">{e(t['bSample'])}</a></div>
+<div class="btns"><a class="btn" href="{ourl}">{e(x['orderBtn'])}</a>{hero2}</div>
 <p class="soon">{e(x['soon'])}</p></div>
 <div class="hv"><img class="dr" src="/img/{hp[0]}.webp" alt="" width="130" height="130" style="left:-10px;top:-6px">{orn(hc[0],'30%',34,0)}{orn(hc[1],'55%',54,1)}{orn('#fff0a0','78%',24,2)}<img class="dr" src="/img/{hp[1]}.webp" alt="" width="130" height="130" style="right:-6px;top:-10px;animation-delay:-2s">
 <div class="glance"><h2>{e(t['glance'])}</h2>{''.join(f'<div class="gr"><span>{e(g["k"])}</span><b>{e(g["v"])}</b></div>' for g in t['g'])}</div>
@@ -344,7 +369,7 @@ def page(lang, kind='home'):
 <main>
 {BODY}</main>
 <footer class="foot"><div class="ft">{e(themed(t['foot'], 'foot', lang))}</div><a class="btn" href="{wa(t['wa'])}" target="_blank" rel="noopener">{e(t['fWa'])}</a><p>{e(EMAIL)} · {e(ADDR)}</p><p class="byca"><a href="{x['path']}about/">by Chaleur Atelier Pâtisserie</a> · <a href="https://www.instagram.com/chaleuratelier_my/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.tiktok.com/@chaleuratelier_my" target="_blank" rel="noopener">TikTok</a> · <a href="https://www.instagram.com/beku_frozendessert/" target="_blank" rel="noopener">beku° Instagram</a></p><p class="sm">{e(t['fLine'])} · <a href="/privacy.html">{e(x['privacy'])}</a></p></footer>
-<dialog id="pd" aria-labelledby="pdn"><button type="button" class="x" aria-label="{e(t['close'])}">×</button><div class="ph"><img id="pdi" alt="" width="220" height="220"></div><div class="pb"><span id="pdt" class="ptag"></span><h3 id="pdn"></h3><div id="pds" class="psp"></div><p><b>{e(t['layers'])}:</b> <span id="pdl"></span></p><p><b>{e(t['flav'])}:</b> <span id="pdf"></span></p><a id="pdo" class="btn" href="{surl}">{e(t['bSample'])}</a><a id="pdw" class="btn green" target="_blank" rel="noopener">{e(t['askThis'])}</a></div></dialog>
+<dialog id="pd" aria-labelledby="pdn"><button type="button" class="x" aria-label="{e(t['close'])}">×</button><div class="ph"><img id="pdi" alt="" width="220" height="220"></div><div class="pb"><span id="pdt" class="ptag"></span><h3 id="pdn"></h3><div id="pds" class="psp"></div><p><b>{e(t['layers'])}:</b> <span id="pdl"></span></p><p><b>{e(t['flav'])}:</b> <span id="pdf"></span></p><a id="pdo" class="btn" href="{surl if SAMPLES else ourl}">{e(t['bSample'] if SAMPLES else x['orderBtn'])}</a><a id="pdw" class="btn green" target="_blank" rel="noopener">{e(t['askThis'])}</a></div></dialog>
 <script>window.BEKU={json.dumps(pdata, ensure_ascii=False)};</script>
 <script src="/app.js" defer></script>
 <script src="/wa.js" defer></script>
@@ -395,7 +420,8 @@ def intro_page():
            ('freezer', 'Long freezer life', '6–9 months at -18°C, so you can stock up and waste less.'),
            ('carton', 'Easy portions', '12 pieces per carton for petit gâteaux. Take out only what you sell.'),
            ('truck', 'Local &amp; reliable', 'Made in Larkin and delivered frozen across Peninsular Malaysia.')]
-    steps = [('gift', 'Try a sample box · RM50', 'Any 4 pieces for RM50, free delivery in the JB area (elsewhere you pay the delivery cost). Taste them at your counter; the RM50 comes off your first order above RM350 within 1 month.'),
+    steps = [('gift', 'Try a sample box · RM50', 'Any 4 pieces for RM50, free delivery in the JB area (elsewhere you pay the delivery cost). Taste them at your counter; the RM50 comes off your first order above RM350 within 1 month.') if SAMPLES else
+             ('heart', 'Pick your desserts', 'See the full range at bekufrozen.com and download the catalogue. Everything is sold by the carton.'),
              ('cart', 'Order online', 'Pick your cartons at bekufrozen.com/order from what is in stock, and pay online. Prefer to chat? Order on WhatsApp.'),
              ('chef', 'We make &amp; pack', 'Stock ships first, the rest is made fresh. Usually ready in 3–5 working days.'),
              ('truck', 'Delivered frozen', 'Delivered frozen across Peninsular Malaysia, straight into your freezer. Invoice on WhatsApp.')]
@@ -406,6 +432,8 @@ def intro_page():
     def foot():
         n[0] += 1
         return '<footer class="pfoot"><span>introduction 2026 · %02d</span>%s</footer>' % (n[0], WM)
+    SBADGE = f"""<a class="sbadge" href="{U('/order/?mode=sample')}"><small>sample box</small>RM50<i>any 4 pcs</i></a>""" if SAMPLES else ''
+    SMP = f"""<a class="smp" href="{U('/order/?mode=sample')}"><span class="sp1">{IC('gift')}</span><span class="sp2"><small>sample box</small><b>any 4 pieces · RM50</b><em>Free delivery in the JB area (elsewhere you pay the delivery cost), paid first. Order above RM350 within 1 month and the RM50 comes off that order.</em></span><span class="sp3">order a sample box →</span></a>""" if SAMPLES else f"""<a class="smp" href="{U('/order/')}"><span class="sp1">{IC('carton')}</span><span class="sp2"><small>order online</small><b>by the carton</b><em>See today's stock and prices, and pay online. Delivered frozen across Peninsular Malaysia.</em></span><span class="sp3">order cartons →</span></a>"""
     pages = []
     pages.append(f"""<section class="pg cover"><div class="dots"></div><div class="cv">
 <img class="mascot" src="/img/beku-logo-256.webp" alt="beku° carton mascot">
@@ -413,7 +441,7 @@ def intro_page():
 <p class="tagl">your dessert menu, on standby.</p>
 <p class="lead">Frozen petit gâteaux &amp; bakes for cafés, restaurants and hotels across Peninsular Malaysia.</p>
 <div class="fan">{cover_imgs}</div>
-<a class="sbadge" href="{U('/order/?mode=sample')}"><small>sample box</small>RM50<i>any 4 pcs</i></a>
+{SBADGE}
 <div class="cvb">{TEMP}<span class="pill">{IC('heart')}pork, lard &amp; alcohol free</span><span class="pill">{IC('leaf')}no additives</span></div>
 <p class="by">By the pastry team behind <b>Chaleur Atelier Pâtisserie</b></p>
 <p class="url"><a href="{U('/')}">{IC('globe')}bekufrozen.com</a></p></div></section>""")
@@ -425,8 +453,8 @@ def intro_page():
 <div class="why">{''.join('<div>%s<b>%s</b><p>%s</p></div>' % (IC(i), a, b) for i, a, b in why)}</div>
 <div class="gl"><h3><img class="mk" src="/img/brand/mark-blue.svg" alt="">at a glance</h3>{''.join('<div><span>%s%s</span><b>%s</b></div>' % (IC(gicon.get(g['k'], 'heart')), e(g['k']), e(g['v'])) for g in glance)}</div>
 </div>{foot()}</section>""")
-    pages.append(f"""<section class="pg range"><div class="in">
-<p class="kick">the range</p><h2>{e(t['catPg'])}</h2><p class="sub2">{TEMP} Seven all-year favourites, 12 pieces per carton.</p>
+    pages.append(f"""<section class="pg range{' many' if len(pg) > 7 else ''}"><div class="in">
+<p class="kick">the range</p><h2>{e(t['catPg'])}</h2><p class="sub2">{TEMP} {('Three Four Five Six Seven Eight Nine Ten Eleven Twelve'.split()[len(pg) - 3]) if 3 <= len(pg) <= 12 else len(pg)} all-year favourites, 12 pieces per carton.</p>
 <div class="grid">{''.join(card(p) for p in pg)}</div>
 </div>{foot()}</section>""")
     pages.append(f"""<section class="pg range2"><div class="in">
@@ -441,13 +469,13 @@ def intro_page():
 </div>{foot()}</section>""")
     pages.append(f"""<section class="pg contact"><div class="dots"></div><div class="in">
 <img class="mascot sm" src="/img/beku-logo-256.webp" alt="">
-<p class="kick">let's talk</p><h2>stay cool, chef.<br>start with a sample box.</h2>
-<p class="big">See the full range, order a sample box or ask us anything. We reply on WhatsApp.</p>
+<p class="kick">let's talk</p><h2>stay cool, chef.<br>{'start with a sample box.' if SAMPLES else 'your desserts are ready.'}</h2>
+<p class="big">See the full range, {'order a sample box' if SAMPLES else 'order cartons online'} or ask us anything. We reply on WhatsApp.</p>
 <div class="cta">
 <a class="b" href="{U('/')}">{IC('globe')}<small>Website</small>bekufrozen.com</a>
 <a class="b wa" href="{wa_link}">{IC('chat')}<small>WhatsApp</small>{phone}</a>
 <a class="b" href="mailto:{e(EMAIL)}">{IC('mail')}<small>Email</small>{e(EMAIL)}</a></div>
-<a class="smp" href="{U('/order/?mode=sample')}"><span class="sp1">{IC('gift')}</span><span class="sp2"><small>sample box</small><b>any 4 pieces · RM50</b><em>Free delivery in the JB area (elsewhere you pay the delivery cost), paid first. Order above RM350 within 1 month and the RM50 comes off that order.</em></span><span class="sp3">order a sample box →</span></a>
+{SMP}
 <div class="qr"><img src="/img/qr-intro.svg" alt="QR code to bekufrozen.com"><p>Scan to visit<br><b>bekufrozen.com</b></p><img class="mk" src="/img/brand/mark-blue.svg" alt=""></div>
 <p class="addr">{IC('pin')}{e(ADDR)}</p>
 <p class="co">beku° is a brand of Chaleur Atelier F&amp;B Sdn. Bhd. (202501028873) · Pork, lard &amp; alcohol free · No additives</p>
@@ -493,6 +521,14 @@ def SUB_HEAD(title, desc, path, css='/clients/clients.css'):
 </head><body>
 <header class="top"><a href="/"><img src="/img/brand/wordmark-navy.svg" alt="beku°" height="30"></a><nav><a class="go" href="/order/">Order online</a></nav></header>
 """
+
+
+def cta_top(IC):
+    if SAMPLES:
+        return f'''<section class="cta"><div class="ci"><span class="cg">{IC('gift')}</span><div><p class="kick">your counter next?</p><h2>start with a sample box · RM50</h2><p>Any 4 pieces, free delivery in the JB area (elsewhere you pay the delivery cost). The RM50 comes off your first order above RM350 within 1 month.</p></div></div>
+<p class="btns"><a class="b1" href="/order/?mode=sample">Order a sample box</a>'''
+    return f'''<section class="cta"><div class="ci"><span class="cg">{IC('carton')}</span><div><p class="kick">your counter next?</p><h2>order by the carton, online</h2><p>See today's stock and prices, pay online, and we deliver frozen across Peninsular Malaysia.</p></div></div>
+<p class="btns"><a class="b1" href="/order/">Order online</a>'''
 
 
 def clients_page():
@@ -555,8 +591,7 @@ d.addEventListener('click',function(e){{if(e.target===d)d.close()}});
 d.addEventListener('keydown',function(e){{if(e.key==='ArrowRight')show(i+1);if(e.key==='ArrowLeft')show(i-1)}});
 var sx=0;d.addEventListener('touchstart',function(e){{sx=e.touches[0].clientX}},{{passive:true}});d.addEventListener('touchend',function(e){{var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)show(i+(dx<0?1:-1))}});}})();</script>
 <section class="sec tagus"><p class="kick">post it, tag us</p><h2>your café, on our Instagram</h2><p class="sub">Serving beku° desserts? Post them and tag <b>@beku_frozendessert</b> with <b>#bekuatmycafe</b>. We share our customers' posts on beku°, and the best ones on Chaleur Atelier's Instagram too: more eyes on your café, and more trust for both of us.</p><p class="btns"><a class="b1" href="/partners/">How it works &amp; free marketing material</a><a class="b2" href="https://www.instagram.com/beku_frozendessert/" target="_blank" rel="noopener">{IC('ig')}@beku_frozendessert</a></p></section>
-<section class="cta"><div class="ci"><span class="cg">{IC('gift')}</span><div><p class="kick">your counter next?</p><h2>start with a sample box · RM50</h2><p>Any 4 pieces, free delivery in the JB area (elsewhere you pay the delivery cost). The RM50 comes off your first order above RM350 within 1 month.</p></div></div>
-<p class="btns"><a class="b1" href="/order/?mode=sample">Order a sample box</a><a class="b2" href="{e(wa_link)}">{IC('chat')}WhatsApp us</a></p></section>
+{cta_top(IC)}<a class="b2" href="{e(wa_link)}">{IC('chat')}WhatsApp us</a></p></section>
 <footer class="ft"><img src="/img/brand/wordmark-navy.svg" alt="beku°" height="22"><span>beku° is a brand of Chaleur Atelier F&amp;B Sdn. Bhd. · Larkin, Johor Bahru</span><span class="sl"><a href="https://www.instagram.com/chaleuratelier_my/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.tiktok.com/@chaleuratelier_my" target="_blank" rel="noopener">TikTok</a> · <a href="https://www.instagram.com/beku_frozendessert/" target="_blank" rel="noopener">beku° Instagram</a></span></footer>
 <script src="/wa.js" defer></script>
 </body></html>"""
@@ -592,8 +627,7 @@ def about_page():
 <section class="sec chefp" id="chef"><div class="chefc"><div class="chefav">{IC('chef')}</div><div><p class="kick">meet our chef</p><h2>Chef Alfred</h2><p class="role">Director &amp; Executive Chef, Chaleur Atelier F&amp;B</p>
 <p>An expert in dessert production and in the frozen dessert chain, from the kitchen to your freezer. Chef Alfred builds every beku° recipe on natural ingredients with no additives, so each dessert freezes well and tastes the way it should after thawing.</p></div></div></section>
 <section class="sec bts"><p class="kick">behind the scenes</p><h2>from our kitchen to your counter</h2><div class="story"><div class="st"><span class="sn">1</span><div><h3>made by hand in our kitchen</h3><p>Every piece is piped, glazed and finished by our own pastry chefs in Larkin.</p></div></div><div class="ph3"><figure><img src="/img/bts/piping.webp" alt="Piping chantilly, one by one" loading="lazy"><figcaption>Piping chantilly, one by one</figcaption></figure><figure><img src="/img/bts/sheet.webp" alt="A tray of cake, before cutting" loading="lazy"><figcaption>A tray of cake, before cutting</figcaption></figure><figure><img src="/img/bts/red-batch.webp" alt="Glazed and finished by hand" loading="lazy"><figcaption>Glazed and finished by hand</figcaption></figure></div></div><div class="story"><div class="st"><span class="sn">2</span><div><h3>made in batches, made the same</h3><p>Big batches, the same care: every carton looks like the last one.</p></div></div><div class="ph3"><figure><img src="/img/bts/gingerbread-tray.webp" alt="Gingerbread Man, a full tray" loading="lazy"><figcaption>Gingerbread Man, a full tray</figcaption></figure><figure><img src="/img/bts/trays.webp" alt="Ready for the freezer" loading="lazy"><figcaption>Ready for the freezer</figcaption></figure><figure><img src="/img/bts/packing-trays.webp" alt="Checked before packing" loading="lazy"><figcaption>Checked before packing</figcaption></figure></div></div><div class="story"><div class="st"><span class="sn">3</span><div><h3>packed for your freezer</h3><p>Each piece sits in its own place in the carton, so it arrives whole.</p></div></div><div class="ph3"><figure><img src="/img/bts/carton-brownie.webp" alt="12 pieces per carton" loading="lazy"><figcaption>12 pieces per carton</figcaption></figure><figure><img src="/img/bts/carton-gingerbread.webp" alt="What our customers see when they open it" loading="lazy"><figcaption>What our customers see when they open it</figcaption></figure><figure><img src="/img/bts/carton-choc.webp" alt="Straight from the carton to the counter" loading="lazy"><figcaption>Straight from the carton to the counter</figcaption></figure></div></div><div class="story"><div class="st"><span class="sn">4</span><div><h3>cut into it</h3><p>Layers you can see: mousse, insert, sponge and crunch.</p></div></div><div class="ph3"><figure><img src="/img/bts/cut-pink.webp" alt="Raspberry, cut open" loading="lazy"><figcaption>Raspberry, cut open</figcaption></figure><figure><img src="/img/bts/cut-choc.webp" alt="Chocolate layers" loading="lazy"><figcaption>Chocolate layers</figcaption></figure><figure><img src="/img/bts/cut-purple.webp" alt="A fruit insert inside" loading="lazy"><figcaption>A fruit insert inside</figcaption></figure></div></div></section>
-<section class="cta"><div class="ci"><span class="cg">{IC('gift')}</span><div><p class="kick">your counter next?</p><h2>start with a sample box · RM50</h2><p>Any 4 pieces, free delivery in the JB area (elsewhere you pay the delivery cost). The RM50 comes off your first order above RM350 within 1 month.</p></div></div>
-<p class="btns"><a class="b1" href="/order/?mode=sample">Order a sample box</a><a class="b2" href="/desserts/">See all desserts</a></p></section>
+{cta_top(IC)}<a class="b2" href="/desserts/">See all desserts</a></p></section>
 <footer class="ft"><img src="/img/brand/wordmark-navy.svg" alt="beku°" height="22"><span>beku° is a brand of Chaleur Atelier F&amp;B Sdn. Bhd. · Larkin, Johor Bahru</span></footer>
 <script src="/wa.js" defer></script></body></html>"""
 
@@ -729,6 +763,10 @@ for name in ('order', 'track'):
     src = open(os.path.join(B, name + '.html'), encoding='utf-8').read()
     if name == 'order':
         src = src.replace('/*PRODUCTS*/[]', json.dumps(oprods, ensure_ascii=False))
+        if not SAMPLES:
+            for a, b in (('/*SAMPLES*/true', '/*SAMPLES*/false'), ('<title>Order cartons or a sample box ·', '<title>Order cartons online ·'), (' Sample box RM50.">', '">')):
+                assert a in src, a
+                src = src.replace(a, b)
         if NY:
             for a, b in (("xm:'Christmas'", "xm:'Seasonal'"), ("xm:'圣诞限定'", "xm:'季节限定'"), ("xm:'Krismas'", "xm:'Bermusim'")):
                 src = src.replace(a, b)

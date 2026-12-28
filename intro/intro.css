@@ -179,3 +179,10 @@ h2{font-size:44px;text-transform:lowercase}
 .pg.how{background:#17558c;color:#eaf5fc}
 .range .in{padding-top:16mm;padding-bottom:8mm}.range .ball{width:25mm;height:25mm}.range .grid{gap:6px}
 }
+/* more than 7 petit gateaux: smaller rows so every cake stays on the A4 page */
+@media print, screen and (min-width:861px){
+.range.many .grid{gap:7px}
+.range.many .pc{padding:3px 16px 3px 6px;border-radius:14px}
+.range.many .pc .ball{width:17mm;height:17mm;flex:0 0 17mm}
+.range.many .pt{padding-left:8mm}
+}
