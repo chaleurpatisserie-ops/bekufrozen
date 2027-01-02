@@ -84,6 +84,8 @@
     var lcp=Math.round(LCP);
     post({type:'web_perf',k:'load',ms:Math.round(n.loadEventEnd||n.duration),ttfb:Math.round(n.responseStart),dom:Math.round(n.domContentLoadedEventEnd),lcp:lcp,net:(navigator.connection&&navigator.connection.effectiveType)||''})}catch(x){}},1500)});
   // welcome pop-up: once per visitor (answered or skipped)
+  // Ad visitors (utm_medium=paid or fbclid) don't get the pop-up for this visit; set false to show it again
+  var NO_POP_FOR_ADS=true;if(NO_POP_FOR_ADS){var ad=/[?&](utm_medium=paid|fbclid=)/.test(location.search);try{if(ad)sessionStorage.setItem('bk_ad','1');ad=ad||sessionStorage.getItem('bk_ad')==='1'}catch(e){}if(ad)return}
   if(ls('bk_asked')||me().phone||/privacy|\/admin\/|^\/order\//.test(location.pathname))return;
   var T={en:['welcome to beku° 👋','We supply cafés, restaurants and resellers, wholesale only. Leave your shop name and WhatsApp number and our team will send you our prices and catalogue.','Your name','WhatsApp number','Business / shop name','Continue','Skip for now','We only use your number to contact you about beku° orders.','Privacy policy','Please fill in your name, WhatsApp number and shop name.','Thank you! We will WhatsApp you soon 🧊','Buying for yourself? Order on GrabFood'],
     zh:['欢迎来到 beku° 👋','我们只批发给咖啡馆、餐厅和经销商。留下店名和 WhatsApp 号码，我们的团队会发给您价格和产品目录。','您的名字','WhatsApp 号码','公司 / 店名','继续','稍后再说','您的号码只用于联系您有关 beku° 的订单。','隐私政策','请填写名字、WhatsApp 号码和店名。','谢谢！我们会尽快通过 WhatsApp 联系您 🧊','买来自己吃？请到 GrabFood 下单'],
